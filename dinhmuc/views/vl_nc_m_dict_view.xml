@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+
+    <!-- Define the tree view for the machine only -->
+
+    <record id="dinhmuc_nlm_dict_machine_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.nlm.dict.machine.tree.view</field>
+        <field name="model">dinhmuc.nlm.dict</field>
+        <field name="arch" type="xml">
+            <tree string="TỪ ĐIỂN MÁY THI CÔNG" editable="top">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="unit"/>
+                <field name="unit_price"/>
+                <field name="loai_hao_phi" invisible ="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_nlm_dict_machine_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.nlm.dict.machine.form.view</field>
+        <field name="model">dinhmuc.nlm.dict</field>
+        <field name="arch" type="xml">
+            <form string="Từ điển Máy thi công" class="dinh_muc-online-view-form">
+                <!--
+                <header>
+                    <button name="create_price_for_this_labor"
+                            string="Build labor price"
+                            attrs="{'invisible': [('loai_hao_phi', '!=','NC')]}"
+                            type="object" class="btn-primary"/>
+
+                </header>
+                -->
+                <header>
+                    <button name="arrange_zone_id_for_price_line"
+                            string="Sắp xếp Zone ID"
+                            attrs="{'invisible': [('loai_hao_phi', '!=','NC')]}"
+                            type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <h1>TỪ ĐIỂN MÁY THI CÔNG</h1>
+                    <group>
+                        <group>
+                            <field name="code_id"/>
+                            <field name="name"/>
+                            <field name="unit"/>
+                            <field name="unit_price"/>
+
+                        </group>
+                        <group>
+                            <field name="code"/>
+                            <field name="code_old"/>
+                            <field name="loai_hao_phi"/>
+                            <field name="orgin_code"/>
+
+
+                        </group>
+                    </group>
+                    <field name="price_line_ids" widget="one2many">
+                        <tree editable = "True">
+                            <field name="name"/>
+                            <field name="unit_price"/>
+                            <field name="tech_parameter"/>
+                            <field name="period"/>
+                            <field name="branch" />
+                            <field name="state_id"/>
+                            <field name="zone"/>
+                            <field name="sub_zone"/>
+                            <field name="note"/>
+                            <field name="zone_id"/>
+
+                        </tree>
+                    </field>
+                    <label for = "description" string = "Mô tả trên web"/>
+                    <field name="description" widget="html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dinhmuc_nlm_dict_machine_search" model="ir.ui.view">
+        <field name="name">dinhmuc.nlm.dict.machine.search</field>
+        <field name="model">dinhmuc.nlm.dict</field>
+
+        <field name="arch" type="xml">
+            <search string="Machine dictionary">
+                <field name="name"/>
+                <field name="code"/>
+
+            </search>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_nlm_machine_dict_action" model="ir.actions.act_window">
+        <field name="name">TỪ ĐIỂN MÁY THI CÔNG</field>
+        <field name="res_model">dinhmuc.nlm.dict</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('loai_hao_phi','=','M')]</field>
+        <field name="search_view_id" ref="dinhmuc_nlm_dict_machine_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_nlm_dict_machine_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_nlm_dict_machine_form_view')}),
+            ]"/>
+    </record>
+    <menuitem id="dinhmuconline_nlm_dict_menu_02"
+              name="Từ điển máy thi công"
+              parent = "dinhmuc.dinhmuconline_dictionary"
+              sequence="15"
+              action="dinhmuc_nlm_machine_dict_action"/>
+</odoo>

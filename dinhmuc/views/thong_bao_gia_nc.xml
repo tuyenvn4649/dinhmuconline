@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="dinhmuc_thongbaogia_nc_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.thongbaogia.nc.tree.view</field>
+        <field name="model">dinhmuc.thongbaogia_nc</field>
+        <field name="arch" type="xml">
+            <tree string="THÔNG BÁO GIÁ NHÂN CÔNG">
+                <field name="name"/>
+                <field name="province"/>
+                <field name="quyet_dinh_so"/>
+                <field name="ngay_ban_hanh"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_thongbaogia_nc_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.thongbaogia_nc.form.view</field>
+        <field name="model">dinhmuc.thongbaogia_nc</field>
+        <field name="arch" type="xml">
+            <form class="dinh_muc-online-view-form">
+                <sheet>
+                    <h1>THÔNG BÁO GIÁ NHÂN CÔNG</h1>
+                    <h2><field name="name"/></h2>
+                    <group>
+                        <group>
+                            <field name="province"/>
+                        </group>
+                        <group>
+                            <field name="quyet_dinh_so"/>
+                            <field name="ngay_ban_hanh"/>
+                        </group>
+                    </group>
+                    <field name="chi_tiet_gia_ids" widget="one2many">
+                        <tree>
+                            <field name="name"/>
+                            <field name="group"/>
+                            <field name="value"/>
+                            <field name="zone"/>
+                            <field name="area"/>
+
+
+
+                        </tree>
+                    </field>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_thongbaogia_nc_action" model="ir.actions.act_window">
+        <field name="name">THÔNG BÁO GIÁ NHÂN CÔNG</field>
+        <field name="res_model">dinhmuc.thongbaogia_nc</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_thongbaogia_nc_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_thongbaogia_nc_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_thongbaogia_nc_menu_01"
+              name="THÔNG BÁO GIÁ NHÂN CÔNG"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="80"
+              action="dinhmuc_thongbaogia_nc_action"/>
+
+</odoo>

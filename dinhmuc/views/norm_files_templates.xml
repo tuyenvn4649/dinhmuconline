@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dinhmuc.cms_norm_files_base_template" name="DinhmucOnline PAGE: cms base">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'tra_dm'"/>
+
+            <t t-set="page_title" t-value="'Thuyết minh định mức'"/>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h6 class="breadcrumb-title">
+                            <span class="text-muted small" t-esc="breadcrumb_title"/>
+                        </h6>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item">
+                                        <a href="#"><i class="uil uil-estate"></i>Trang chủ
+                                        </a>
+                                    </li>
+                                    <li class="breadcrumb-item active" aria-current="page">Thuyết minh định mức</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-9 normal-work-details">
+                    <t t-out="0"/>
+                    <t t-call="dinhmuc.dm_google_ads_hori_sub"/>
+
+                </div>
+                <div class="col-lg-3">
+                    <t t-out="right_side_bar or ''"/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+
+            </div>
+        </t>
+    </template>
+    <template id="dinhmuc.cms_norm_files_contents_template" name="DinhmucOnline PAGE: Thuyết minh định mức">
+        <t t-call="dinhmuc.cms_norm_files_base_template">
+
+            <t t-set="title" t-value="norm_files.name+' | DINHMUCONLINE'"/>
+            <t t-set="breadcrumb_title" t-value="norm_files.name"/>
+            <t t-set="meta_seo" t-value="norm_files.name"/>
+            <t t-set="right_side_bar">
+                <div class="card banner-feature d-none d-sm-block">
+                    <div class="card-header">
+                        <h6 class="mb-0">Danh mục chương</h6>
+                    </div>
+                    <div class="card-body thanh-phan-cong-viec"
+                         style="padding: 10px 5px 30px 10px; font-size: 13px; max-height:250px; overflow-y: auto;">
+                        <ul>
+                            <t t-foreach="norm_files.chuong_ids" t-as="section">
+                                <li>
+                                    <a t-att-href="section.website_url">
+                                        <t t-esc="section.name"/>
+                                    </a>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+
+            </t>
+
+            <div class="card card-default card-md mb-4">
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="mb-4 mt-2">
+                            <t t-esc="norm_files.name"/>
+                        </h6>
+                        <div class="table-responsive mb-3">
+                            <table class="table table--default table--norm body-px-25" style="min-width: 720px;">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted">Tên định mức</td>
+                                        <td colspan="4" class="text-start">
+                                            <t t-esc="norm_files.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Thông tư ban hành</td>
+                                        <td class="text-start">
+                                            <t t-esc="norm_files.tt_banhanh"/>
+                                        </td>
+                                        <td class="text-muted">Năm</td>
+                                        <td>
+                                            <t t-esc="norm_files.year_apply"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="norm-flies-content">
+                            <t t-out="norm_files.description"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--
+            <t t-set="js_script">
+                <t t-call-assets="dinhmuc.scroll_to_province_js" t-css="false"/>
+            </t>
+            -->
+        </t>
+    </template>
+
+    <template id="dinhmuc.cms_norm_section_contents_template" name="DinhmucOnline PAGE: Thuyết minh định mức">
+        <t t-call="dinhmuc.cms_norm_files_base_template">
+
+            <t t-set="title" t-value="norm_section.name+' | DINHMUCONLINE'"/>
+            <t t-set="breadcrumb_title" t-value="norm_section.name"/>
+            <t t-set="meta_seo" t-value="norm_section.name"/>
+            <t t-set="right_side_bar" t-if="works">
+                <div class="card banner-feature d-none d-sm-block">
+                    <div class="card-header">
+                        <h6 class="mb-0">Công tác thuộc chương</h6>
+                    </div>
+                    <div class="card-body thanh-phan-cong-viec"
+                         style="padding: 10px 5px 30px 10px; font-size: 13px; max-height:350px; overflow-y: auto;">
+                        <ul>
+                            <t t-foreach="works" t-as="work">
+                            <li style="padding-left: 5px; margin-bottom: 2px;">
+                                <t t-if="len(work.name)&lt;  22">
+                                    <a t-att-href="'/dinhmuc/'+str(work.id)">
+                                        <t t-esc="work.norm_code"/>-
+                                        <t t-esc="work.name"/>
+                                    </a>
+                                </t>
+                                <t t-else="">
+                                    <a t-att-href="'/dinhmuc/'+str(work.id)" data-bs-toggle="tooltip"
+                                       t-att-title="work.name">
+                                        <t t-esc="work.norm_code"/>-
+                                        <t t-esc="work.name[:20] + '...'+work.name[-9:]"/>
+                                    </a>
+                                </t>
+                            </li>
+
+
+                            </t>
+                        </ul>
+
+                    </div>
+                </div>
+
+            </t>
+
+
+
+            <div class="card card-default card-md mb-4">
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="mb-4 mt-2">
+                            <t t-esc="norm_section.name"/> - MÃ HIỆU: <t t-esc="norm_section.name_2"/>
+                        </h6>
+                        <div class="table-responsive mb-3">
+                            <table class="table table--default table--norm body-px-25" style="min-width: 720px;">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted">Tên chương</td>
+                                        <td colspan="4" class="text-start">
+                                            <t t-esc="norm_section.name"/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Thuộc định mức</td>
+                                        <td class="text-start">
+                                            <a t-att-href="norm_section.work_category.website_url">
+                                                <t t-esc="norm_section.work_category.name"/>
+                                            </a>
+                                        </td>
+                                        <td class="text-muted">Số lượng công việc</td>
+                                        <td>
+                                            <t t-esc="norm_section.total_works"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="norm-flies-content">
+                            <t t-out="norm_section.description"/>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </t>
+    </template>
+</odoo>

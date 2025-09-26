@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dinhmuc.adsence_01" name="DinhmucOnline Part: Adsence 01">
+        <div class="card card-default card-md mb-4">
+            <div class="card-header py-20">
+                <h6>Quảng cáo</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex">
+                    <p>Nội dung quảng cáo ở đây</p>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="dinhmuc.about_us" name="DinhmucOnline PAGE: Về chúng tôi">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'home'"/>
+            <t t-set="title" t-value="'Về chúng tôi | DINHMUCONLINE'"/>
+            <t t-set="page_title" t-value="'Về chúng tôi'"/>
+
+            <div class="row">
+            </div>
+        </t>
+    </template>
+
+
+    <template id="dinhmuc.tu_dien" name="DinhmucOnline PAGE: Vật liệu, nhân công, máy là gì?">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'tra_dm'"/>
+            <t t-set="title" t-value="'Từ điển VL, NC. M | DINHMUCONLINE'"/>
+            <t t-set="page_title" t-value="'Từ điển vật liệu, nhân công, máy xây dựng'"/>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="breadcrumb-title">Thông tin <t t-esc="type_of_dict"/> <span class="text-muted small" t-esc="dict_object.name"/></h4>
+                    </div>
+
+                </div>
+                <div class="col-lg-8 normal-work-details">
+                    <div class="card card-default card-md mb-4">
+                        <t t-if="dict_object.description">
+                            <div class="tag-box" t-if="dict_object.unit_price">
+                                <p class="small">Giá tham khảo:
+                                <span class="dm-tag tag-primary tag-transparented">
+                                    <t t-esc= "'{0:,.0f}'.format(int(dict_object.unit_price))"/>
+                                </span> VNĐ / <t t-esc="dict_object.unit"/>
+                                </p>
+                            </div>
+                            <t t-out="dict_object.description"/>
+                        </t>
+                        <t t-else="">
+                            <div class="alert-icon-area alert alert-secondary"
+                                 role="alert">
+                                <div>
+                                    <h6 class="alert-heading">Thông tin này chúng tôi sẽ sớm cập nhật</h6>
+                                </div>
+
+                            </div>
+                        </t>
+
+                    </div>
+                    <div class="card card-default card-md mb-4">
+                        <h4 class="breadcrumb-title small">
+                            Niêm yết sản phẩm tại đây hoặc quảng bá dịch vụ
+                        </h4>
+                        <p>Xin mời liên hệ <a href="mailto:info@tmistones.com"> info@tmistones.com</a></p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+
+
+
+            </div>
+        </t>
+    </template>
+
+    <template id="dinhmuc.work_section" name="DinhmucOnline PAGE: Work section description">
+        <t t-call="dinhmuc.main_layout">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h5 class="breadcrumb-title">Chương <span class="text-muted small" t-esc="section.name"/></h5>
+                        <h6 class="text-muted small">Thuộc <t t-esc="section.work_category.name"/></h6>
+                    </div>
+
+                </div>
+                <div class="col-lg-8 normal-work-details">
+                    <div class="card card-default card-md mb-4">
+                        <div class="dm-description">
+                            <t t-if="section.description">
+                                <t t-out="section.description"/>
+                            </t>
+                        </div>
+                        <t t-else="">
+                            <div class="alert-icon-area alert alert-secondary"
+                                 role="alert">
+                                <div>
+                                    <h6 class="alert-heading">Thông tin này chúng tôi sẽ sớm cập nhật</h6>
+                                </div>
+
+                            </div>
+                        </t>
+
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <t t-call="dinhmuc.adsence_01"/>
+                </div>
+
+
+
+            </div>
+        </t>
+    </template>
+
+
+
+</odoo>

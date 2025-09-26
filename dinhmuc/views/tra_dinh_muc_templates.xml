@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dinhmuc.detail_tra_dinhmuc" name="DinhmucOnline TEMPLATE: KET QUA CHI TIET TRA (GET) DINH MUC">
+        <t t-call="dinhmuc.main_layout">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Chi tiết định mức</h4>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="#"><i class="uil uil-estate"></i>Home</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Knowledgebase 3</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="normal-work-details">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-12">
+
+                                <div class="row">
+                                    <div class="col-xxl-3 col-md-4">
+                                        <h1><t t-esc="work.norm_code"/> </h1>
+
+                                        <h6 class="py-20">Địa phương</h6>
+                                        <t t-if = "provinces" >
+                                            <select name="select-search" id="select-search-province" class="form-control ">
+                                                <t t-foreach="provinces" t-as="province">
+                                                    <t t-if="province.id == current_provice.id">
+                                                        <option t-att-value="province.code" selected = "selected" ><t t-esc="province.name" /></option>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <option t-att-value="province.code"><t t-esc="province.name" /></option>
+                                                    </t>
+                                                </t>
+                                            </select>
+                                        </t>
+
+                                        <h6 class="py-20">Mức lương áp dụng</h6>
+
+
+                                        <t t-if = "zonesalarys" >
+                                            <select name="select-search" id="select-search-zonesalary" class="form-control ">
+                                                <t t-foreach="zonesalarys" t-as="zonesalary">
+                                                    <t t-if="zonesalary.id == current_salary_year.id">
+                                                        <option t-att-value="zonesalary.id" selected = "selected" >
+                                                            <t t-esc="zonesalary.name"/>
+                                                        </option>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <option t-att-value="zonesalary.id" >
+                                                            <t t-esc="zonesalary.name"/>
+                                                        </option>
+                                                    </t>
+                                                </t>
+                                            </select>
+                                        </t>
+
+                                        <h6 class="py-20">Vùng áp dụng</h6>
+                                        <select name="select-search" id="select-search-zone" class="form-control">
+
+                                            <t t-foreach="range(4)" t-as="aa">
+
+                                                <t t-if= "int(current_zone)==aa+1">
+                                                    <option t-att-value = "aa+1" selected = "selected">Vùng <t t-esc="aa+1"/> </option>
+                                                </t>
+                                                <t t-else="">
+                                                    <option t-att-value = "aa+1">Vùng <t t-esc="aa+1"/> </option>
+                                                </t>
+
+                                            </t>
+
+
+                                        </select>
+                                        <h6 class="py-20">Mức lương tối thiểu</h6>
+                                        <div id="salary-min-output" class="text-end">
+
+                                            <span><t t-esc= "'{0:,.0f}'.format(int(salary_min))"/></span>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-xxl-9 col-md-8">
+                                        <div class="">
+
+                                            <div class="">
+                                                <article>
+
+                                                    <div class="alert-icon-area alert alert-info " role="alert">
+                                                        <div class="alert-content">
+                                                            <h6 class="alert-heading">Nội dung:</h6>
+                                                            <p><em><t t-esc="work.name"/></em></p>
+                                                            <h6 class="alert-heading">Thành phần công việc</h6>
+                                                            <t t-out="work.description"/>
+                                                        </div>
+
+
+                                                    </div>
+                                                    <p>Định mức hao phí cho <em><t t-esc="work.unit"/></em>  sản phẩm</p>
+
+                                                    <div class="table-responsive">
+                                                        <table class="table table--default body-px-25">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th class="text-start">TÊN HAO PHÍ</th>
+                                                                    <th class="text-center">ĐƠN VỊ</th>
+                                                                    <th>HAO PHÍ</th>
+                                                                    <th >ĐƠN GIÁ</th>
+                                                                    <th>THÀNH TIỀN</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <t t-foreach="work.related_norm_work.norm_work_line_ids" t-as="line">
+
+                                                                    <td>
+                                                                        <t t-esc="line.hao_phi.name"/>
+                                                                    </td>
+                                                                    <td class="text-center">
+                                                                        <t t-esc="line.unit"/>
+                                                                    </td>
+                                                                    <td class="text-end">
+                                                                        <t t-esc= "'{0:,.2f}'.format(line.value)"/>
+                                                                    </td>
+                                                                    <td class="text-end">
+                                                                        <t t-esc= "'{0:,.0f}'.format(int(line.orgin_unit_price))"/>
+                                                                    </td>
+                                                                    <td class="text-end">
+                                                                        <t t-esc= "'{0:,.0f}'.format(int(line.orgin_amount_price))"/>
+                                                                    </td>
+                                                                </t>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+
+                                                </article>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input name="csrf_token" id="csrf_token" t-att-value = "request.csrf_token()" type="hidden"/>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </t>
+
+
+    </template>
+</odoo>

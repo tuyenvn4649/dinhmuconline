@@ -1,0 +1,86 @@
+/* TMI REPORT STYLE 01 */
+/* -- HEADER */
+
+.tmi_style_01_header_px {
+    border-bottom: none;
+}
+
+.tmi_style_01_header_1px {
+    border-bottom: 1px solid #88898a;
+}
+.tmi_style_01_header_2px {
+    border-bottom: 2px solid #88898a;
+}
+.tmi_style_01_header_3px {
+    border-bottom: 3px solid #88898a;
+}
+.tmi_style_01_header_4px {
+    border-bottom: 4px solid #88898a;
+}
+.tmi_style_01_header img {
+    padding-top:30px;
+    max-height: 100px;
+    max-width: 100%;
+    margin: auto;
+}
+
+.tmi_header, .tmi_footer {
+
+    margin-bottom: 10px;
+    background-size: contain;
+    background-position: top center;
+    background-repeat: no-repeat;
+    height: 125px;
+    margin-left: -50px;
+    margin-right: -50px;
+
+}
+.tmi_style_01_header p{
+    font-size: 0.8rem;
+    line-height: 1.1;
+}
+.tmi_style_01_header p i{
+    font-size: 1.1rem;
+    padding-right: 5px;
+    margin-left: -27px;
+}
+
+.tmi_style_01_header header-left, .tmi_style_01_header header-right {
+    width: 50%;
+}
+
+#watermark {
+
+    width: 100%;
+    color: rgba(0, 0, 0, 0.15);
+    font-size: 72px;
+    font-weight: 700;
+    position: absolute;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    left: 0%;
+    top: 500px;
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    -moz-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    -o-transform: rotate(-45deg);
+    filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+}
+
+.quote-info {
+    background-color: #f2efef;
+    padding: 1rem;
+    border-radius: 4px;
+}
+
+th.tmi-thead-style-1 {
+    border-top: 4px solid #3d8ad6;
+    padding: 0.75rem;
+}
+
+

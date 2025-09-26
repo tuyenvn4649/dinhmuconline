@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate ="0">
+
+        <record id="dinhmuc_heso_capbac_1_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 1/7</field>
+            <field name="rate">1.00</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_2_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 2/7</field>
+            <field name="rate">1.18</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_3_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 3/7</field>
+            <field name="rate">1.39</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_35_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 3,5/7</field>
+            <field name="rate">1.52</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_4_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 4/7</field>
+            <field name="rate">1.65</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_45_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 4,5/7</field>
+            <field name="rate">1.80</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_5_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 5/7</field>
+            <field name="rate">1.94</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_6_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 6/7</field>
+            <field name="rate">2.3</field>
+        </record>
+
+        <record id="dinhmuc_heso_capbac_7_7" model="dinhmuc.heso_capbac">
+            <field name="name">Bậc 7/7</field>
+            <field name="rate">2.71</field>
+        </record>
+
+    </data>
+
+</odoo>

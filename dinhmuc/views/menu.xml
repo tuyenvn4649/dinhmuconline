@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="dinhmuconline_root"
+                name="Định mức"
+                sequence = "80"/>
+    <menuitem id="dinhmuconline_setting"
+                name="Thiết lập"
+                parent = "dinhmuc.dinhmuconline_root"
+                sequence = "40"/>
+    <menuitem id="dinhmuconline_dictionary"
+                name="Từ điển"
+                parent = "dinhmuc.dinhmuconline_root"
+                sequence = "30"/>
+</odoo>

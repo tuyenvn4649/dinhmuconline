@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="dinhmuc_unit_price_machine_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.unit.price.machine.tree.view</field>
+        <field name="model">dinhmuc.unit.price.machine</field>
+        <field name="arch" type="xml">
+            <tree string="ĐƠN GIÁ MÁY THI CÔNG THEO ĐỊA PHƯƠNG">
+                <field name="name"/>
+                <field name="code_machine"/>
+                <field name="code_dp"/>
+                <field name="year_apply"/>
+                <field name="announce_number"/>
+                <field name="date_announce"/>
+                <field name="unit_price_1"/>
+                <field name="unit_price_2"/>
+                <field name="unit_price_3"/>
+                <field name="unit_price_4"/>
+                <field name="unit_price_5"/>
+                <field name="has_import"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_unit_price_machine_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.unit_price.machine.form.view</field>
+        <field name="model">dinhmuc.unit.price.machine</field>
+        <field name="arch" type="xml">
+            <form class="dinh_muc-online-view-form">
+                <header>
+                    <button name="create_price_list_for_this_machine" string="Áp giá cho dữ liệu này" type="object" class="btn-primary"/>
+                    <button name="create_price_list_for_all_machine_in_this_provice" string="Áp giá địa phương này" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <h1>ĐƠN GIÁ MÁY THI CÔNG THEO ĐỊA PHƯƠNG</h1>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code_machine"/>
+                            <field name="code_dp"/>
+                            <field name="year_apply"/>
+                            <field name="announce_number"/>
+                            <field name="date_announce"/>
+
+                        </group>
+                        <group>
+                            <field name="unit_price_1"/>
+                            <field name="unit_price_2"/>
+                            <field name="unit_price_3"/>
+                            <field name="unit_price_4"/>
+                            <field name="unit_price_5"/>
+                            <field name="has_import"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dinhmuc_unit_price_machine_action" model="ir.actions.act_window">
+        <field name="name">ĐƠN GIÁ MÁY THI CÔNG THEO ĐỊA PHƯƠNG</field>
+        <field name="res_model">dinhmuc.unit.price.machine</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_unit_price_machine_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_unit_price_machine_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_unit_price_machine_menu_01"
+              name="ĐƠN GIÁ MÁY THI CÔNG THEO ĐỊA PHƯƠNG"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="92"
+              action="dinhmuc_unit_price_machine_action"/>
+</odoo>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="fb_tempalte">
+        <div class="fb-page" data-href="https://www.facebook.com/dinhmuconline/"
+              data-width="" data-height="" data-small-header="false"
+             data-adapt-container-width="true" data-hide-cover="false"
+             data-show-facepile="true"> <!--data-tabs="timeline"-->
+            <blockquote cite="https://www.facebook.com/dinhmuconline/" class="fb-xfbml-parse-ignore">
+                <a href="https://www.facebook.com/dinhmuconline/">dinhmuconline.com</a>
+            </blockquote>
+        </div>
+    </template>
+    <template id="dinhmuc.sidebar_home" name="DinhmucOnline SIDEBAR Home">
+        <div class="sidebar-wrapper">
+            <div class="sidebar sidebar-collapse" id="sidebar">
+                <div class="sidebar__menu-group">
+                    <ul class="sidebar_nav">
+                        <li class="has-child open">
+                            <a href="#" class="active">
+                                <span class="nav-icon uil uil-create-dashboard"></span>
+                                <span class="menu-text">Tra cứu</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/dinhmuc">Định mức</a>
+                                </li>
+
+                                <li class="">
+                                    <a href="/thong-bao">Công bố giá</a>
+                                </li>
+
+
+                            </ul>
+                        </li>
+                        <!--
+                        <li class="has-child">
+                            <a href="#" class="">
+                                <span class="nav-icon uil uil-images"></span>
+                                <span class="menu-text">Tính dự toán (sắp ra mắt)</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                                <ul>
+                                    <li class="">
+                                        <a href="#">Dự án của bạn</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Tạo mới dự án</a>
+                                    </li>
+
+                                </ul>
+
+                         </li>
+                        -->
+
+                        <li class="has-child">
+                            <a href="#" class="">
+                                <span class="nav-icon uil uil-folder "></span>
+                                <span class="menu-text">Thư viện - Tài Liệu</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                                <ul>
+                                    <li class="">
+                                        <a href="#">Tiêu chuẩn</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Bản vẽ</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Tài liệu</a>
+                                    </li>
+
+                                </ul>
+
+                         </li>
+
+                    </ul>
+                </div>
+                <t t-call="dinhmuc.fb_tempalte"/>
+            </div>
+            <div class="d-none d-sm-block">
+                <t t-call="dinhmuc.dm_google_ads_verti"/>
+            </div>
+
+        </div>
+
+
+    </template>
+    <template id="dinhmuc.sideba_tra_dm" name="DinhmucOnline SIDEBAR Tra DM">
+        <div class="sidebar-wrapper">
+            <div class="sidebar sidebar-collapse" id="sidebar">
+                <div class="sidebar__menu-group">
+                    <ul class="sidebar_nav">
+                        <li class="has-child open">
+                            <a href="#" class="active">
+                                <span class="nav-icon uil uil-create-dashboard"></span>
+                                <span class="menu-text">Tra cứu</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                            <ul>
+                                <li class="active">
+                                    <a href="/dinhmuc">Định mức</a>
+                                </li>
+                                <li class="">
+                                    <a href="/thong-bao">Công bố giá</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <!--
+                        <li class="has-child">
+                            <a href="#" class="">
+                                <span class="nav-icon uil uil-images"></span>
+                                <span class="menu-text">Tính dự toán (sắp ra mắt)</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                                <ul>
+                                    <li class="">
+                                        <a href="#">Dự án của bạn</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Tạo mới dự án</a>
+                                    </li>
+
+                                </ul>
+
+                         </li>
+                        -->
+                         <li class="has-child">
+                            <a href="#" class="">
+                                <span class="nav-icon uil uil-folder "></span>
+                                <span class="menu-text">Thư viện - Tài Liệu</span>
+                                <span class="toggle-icon"></span>
+                             </a>
+                                <ul>
+                                    <li class="">
+                                        <a href="#">Tiêu chuẩn</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Bản vẽ</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Tài liệu</a>
+                                    </li>
+
+                                </ul>
+
+                         </li>
+                    </ul>
+                </div>
+                <t t-call="dinhmuc.fb_tempalte"/>
+            </div>
+            <div class="d-none d-sm-block">
+                <t t-call="dinhmuc.dm_google_ads_verti"/>
+            </div>
+        </div>
+
+    </template>
+    <template id="dinhmuc.sidebar_thong_bao_gia" name="DinhmucOnline SIDEBAR Thông báo giá">
+        <div class="sidebar-wrapper">
+            <div class="sidebar sidebar-collapse" id="sidebar">
+                <div class="sidebar__menu-group">
+                    <ul class="sidebar_nav">
+                        <li class="has-child open">
+                            <a href="#" class="active">
+                                <span class="nav-icon uil uil-create-dashboard"></span>
+                                <span class="menu-text">Tra cứu</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                            <ul>
+                                <li class="">
+                                    <a href="/dinhmuc">Định mức</a>
+                                </li>
+                                <li class="active">
+                                    <a href="/thong-bao">Công bố giá</a>
+                                </li>
+
+                            </ul>
+                        </li>
+                        <!--
+                        <li class="has-child">
+                            <a href="#" class="">
+                                <span class="nav-icon uil uil-images"></span>
+                                <span class="menu-text">Tính dự toán (sắp ra mắt)</span>
+                                <span class="toggle-icon"></span>
+                            </a>
+                                <ul>
+                                    <li class="">
+                                        <a href="#">Dự án của bạn</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Tạo mới dự án</a>
+                                    </li>
+
+                                </ul>
+
+                         </li>
+                        -->
+                         <li class="has-child">
+                            <a href="#" class="">
+                                <span class="nav-icon uil uil-folder "></span>
+                                <span class="menu-text">Thư viện - Tài Liệu</span>
+                                <span class="toggle-icon"></span>
+                             </a>
+                                <ul>
+                                    <li class="">
+                                        <a href="#">Tiêu chuẩn</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Bản vẽ</a>
+                                    </li>
+                                    <li class="">
+                                        <a href="#">Tài liệu</a>
+                                    </li>
+
+                                </ul>
+
+                         </li>
+                    </ul>
+                </div>
+                <t t-call="dinhmuc.fb_tempalte"/>
+            </div>
+            <div class="d-none d-sm-block">
+                <t t-call="dinhmuc.dm_google_ads_verti"/>
+            </div>
+        </div>
+
+    </template>
+</odoo>

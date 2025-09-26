@@ -1,0 +1,675 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dinhmuc.detail_dinhmuc_select_loai_hinh_cong_trinh" >
+        <div >
+        <label class="small"><em>Loại hình công trình</em></label>
+        <select name="select-search" id="select-loai-hinh-cong-trinh" class="form-control select-search">
+            <t t-foreach="loai_duan" t-as="duan">
+                <option t-att-value="duan.id"><t t-esc="duan.name"/></option>
+            </t>
+        </select>
+        </div>
+    </template>
+
+    <template id="dinhmuc.detail_dinhmuc_show_chi_phi_gian_tiep" >
+        <div class="alert-icon-area alert alert-secondary" role="alert">
+
+            <div class="indirect-cost small">
+                <h6 class="alert-heading small">CÁC CHI PHÍ GIÁN TIẾP:</h6>
+                <div>
+                    <span class="indirect-label">Chi phí chung C = <span><t t-esc="cpc_amount[1]"/>% x (T)</span> </span>
+                    <span class="giatri">
+                        <t t-esc="'{0:,.0f}'.format(int(cpc_amount[0]))"/>
+                    </span>
+                </div>
+                <div>
+                    <span class="indirect-label" data-bs-toggle="tooltip" title = "Chi phí lán trại nhà tạm để ở và điều hành thi công LT">Chi phí lán trại ... thi công LT =  <span><t t-esc="ntam_amount[1]"/> % x (T)</span> </span>
+                    <span class="giatri">
+                        <t t-esc="'{0:,.0f}'.format(int(ntam_amount[0]))"/>
+                    </span>
+                </div>
+                <div>
+                    <span class="indirect-label">Chi phí trực tiếp khác TT = <span><t t-esc="ttk_amount[1]"/> %x(T)</span> </span>
+                    <span class="giatri">
+                        <t t-esc="'{0:,.0f}'.format(int(ttk_amount[0]))"/>
+                    </span>
+                </div>
+                <div>
+
+                    <span class="indirect-label">Tổng chi phí gián tiếp (GT): </span>
+                    <span class="giatri">
+                        <t t-esc="'{0:,.0f}'.format(int(chi_phi_gian_tiep))"/>
+                    </span>
+                </div>
+
+                <div>
+                    <span class="indirect-label">Thu nhập chịu thuế tính trước  TN=<span><t t-esc="tl_amount[1]"/> %x(T+GT)</span> </span>
+                    <span class="giatri">
+                        <t t-esc="'{0:,.0f}'.format(int(tl_amount[0]))"/>
+                    </span>
+                </div>
+                <div>
+                    <span class="indirect-label">Chi phí xây dựng trước thuế  <span>G=(T+GT+TL)</span> </span>
+                    <span class="giatri">
+                        <strong>
+                            <t t-esc="'{0:,.0f}'.format(int(before_tax_total))"/>
+                        </strong>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="dinhmuc.detail_dinhmuc_tham_so_du_an">
+        <div class="alert-icon-area alert alert-secondary my-10" role="alert">
+            <div class="py-10">
+                <h6 class="alert-heading small">Các tham số dự án:</h6>
+                <div t-if="quy_mo_duan" class="search-dm my-10">
+                    <label class="small"><em>Quy mô dự án (giá trị trước thuế VAT)</em></label>
+
+                    <select name="select-search" id="select-quy-mo-du-an" class="form-control select-search">
+                        <t t-foreach="quy_mo_duan" t-as="quymo">
+                            <option t-att-value="quymo.id"><t t-esc="quymo.name"/></option>
+                        </t>
+                    </select>
+
+                </div>
+
+                <div id="div-loai-hinh-cong-trinh" class="search-dm my-10" >
+                    <t t-call ="dinhmuc.detail_dinhmuc_select_loai_hinh_cong_trinh"/>
+                </div>
+                <div class="my-10 p-2">
+                    <div class="px-10">
+                        <label class="small"><em>Công trình theo tuyến</em></label>
+                        <div class="dm-switch-wrap">
+                            <div class="form-check form-switch form-switch-primary form-switch-sm">
+                                <input type="checkbox" class="form-check-input" id="switch-s1" />
+                                <label class="form-check-label" for="switch-s1"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-10">
+                        <label class="small"><em>Chi phí chung tính theo chi phí nhân công</em></label>
+                        <div class="dm-switch-wrap">
+                            <div class="form-check form-switch form-switch-primary form-switch-sm">
+                                <input type="checkbox" class="form-check-input" id="switch-s2" />
+                                <label class="form-check-label" for="switch-s2"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </template>
+
+    <template id="dinhmuc.table_dinhmuc">
+        <t t-set="work" t-value = "work_out"/>
+        <div class="table-responsive">
+            <table class="table table--default table--norm body-px-25">
+                <thead>
+                    <tr class="userDatatable-header">
+                        <th class="text-start">TÊN HAO PHÍ</th>
+                        <th class="text-center">ĐƠN VỊ</th>
+                        <th>HAO PHÍ</th>
+                        <th >ĐƠN GIÁ</th>
+                        <th>THÀNH TIỀN</th>
+                        <th class="text-center">GHI CHÚ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-if ="work.total_of_material">
+                        <td class="text-start">
+                            <span> <em>Vật liệu</em></span>
+                        </td>
+                        <td class="text-center"><strong>(VL)</strong></td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-end">
+                            <span> <em><t t-esc= "'{0:,.0f}'.format(int(work.total_of_material))"/></em></span>
+                        </td>
+                        <td></td>
+
+                    </tr>
+                    <t t-foreach="work.norm_work_line_calc_ids" t-as="line">
+                        <t t-if="line.hao_phi.loai_hao_phi == 'VL'">
+                            <tr>
+                                <td class="p-l10 tmi-pl-25">
+                                    <a t-att-href="'/tu-dien/'+str(line.hao_phi.id)">
+                                        <t t-if="len(line.hao_phi.name)&lt;  16">
+                                            <t t-esc="line.hao_phi.name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span data-bs-toggle="tooltip" t-att-title = "line.hao_phi.name"><t t-esc="line.hao_phi.name[:12] + '...'"/></span>
+                                        </t>
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <t t-esc="line.hao_phi.unit"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.3f}'.format(line.value)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.0f}'.format(int(line.flex_unit_price))"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.0f}'.format(int(line.flex_amount_price))"/>
+                                </td>
+                                <td class="text-start"> <!--Cần style lại để chỉ hiển thị một phần thông tin -->
+                                    <span data-bs-toggle="tooltip" t-att-title = "line.note or ''">
+                                        <t t-if="len(line.note) &lt;  16">
+                                            <t t-esc="line.note or ''"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="line.note[:16] + '...'"/>
+                                        </t>
+                                    </span>
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                    <tr t-if="work.total_of_labor">
+                        <td class="text-start" >
+                            <span> <em>Nhân công</em></span>
+                        </td>
+                        <td class="text-center"><strong>(NC)</strong></td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-end">
+                            <span> <em><t t-esc= "'{0:,.0f}'.format(int(work.total_of_labor))"/></em></span>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <t t-foreach="work.norm_work_line_calc_ids" t-as="line">
+                        <t t-if="line.hao_phi.loai_hao_phi == 'NC'">
+                            <tr>
+                                <td class="p-l10 tmi-pl-25">
+                                    <a t-att-href="'/tu-dien/'+str(line.hao_phi.id)">
+                                        <t t-esc="line.hao_phi.name"/>
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <t t-esc="line.hao_phi.unit"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.3f}'.format(line.value)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.0f}'.format(int(line.flex_unit_price))"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.0f}'.format(int(line.flex_amount_price))"/>
+                                </td>
+                                <td class="text-start"> <!--Cần style lại để chỉ hiển thị một phần thông tin -->
+                                    <span data-bs-toggle="tooltip" t-att-title = "line.note or ''">
+                                        <t t-if="len (line.note)&lt;  18">
+                                            <t t-esc="line.note or ''"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="line.note[:10] + '... ' +line.note[-10:]"/>
+                                        </t>
+                                    </span>
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                    <tr t-if="work.total_of_machine">
+                        <td class="text-start">
+                            <span> <em>Máy thi công</em></span>
+                        </td>
+                        <td class="text-center"><strong>(M)</strong></td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-end">
+                            <span> <em><t t-esc= "'{0:,.0f}'.format(int(work.total_of_machine))"/></em></span>
+                        </td>
+                        <td></td>
+                    </tr>
+                    <t t-foreach="work.norm_work_line_calc_ids" t-as="line">
+                        <t t-if="line.hao_phi.loai_hao_phi == 'M'">
+                            <tr>
+                                <td class="p-l10 tmi-pl-25">
+                                    <a t-att-href="'/tu-dien/'+str(line.hao_phi.id)">
+                                        <t t-if="len(line.hao_phi.name)&lt;  17">
+                                            <t t-esc="line.hao_phi.name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <span data-bs-toggle="tooltip" t-att-title = "line.hao_phi.name">
+                                                <t t-esc="line.hao_phi.name[:10] + '... '+line.hao_phi.name[-14:]"/></span>
+                                        </t>
+                                    </a>
+                                </td>
+                                <td class="text-center">
+                                    <t t-esc="line.hao_phi.unit"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.3f}'.format(line.value)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.0f}'.format(int(line.flex_unit_price))"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc= "'{0:,.0f}'.format(int(line.flex_amount_price))"/>
+                                </td>
+                                <td class="text-start"> <!--Cần style lại để chỉ hiển thị một phần thông tin -->
+                                    <span data-bs-toggle="tooltip" t-att-title = "line.note or ''">
+                                        <t t-if="len (line.note)&lt;  18">
+                                            <t t-esc="line.note or ''"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="line.note[:10] + '... ' +line.note[-10:]"/>
+                                        </t>
+                                    </span>
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+
+                    <tr>
+                        <td class="text-start">
+                            <span> <strong>Chi phí trực tiếp VL, NC, M</strong></span>
+                        </td>
+                        <td class="text-center"><strong>(T)</strong></td>
+                        <td></td>
+                        <td></td>
+                        <td class="text-end">
+                            <span> <strong><t t-esc= "'{0:,.0f}'.format(int(work.total))"/></strong></span>
+                        </td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+        <t t-call="dinhmuc.detail_dinhmuc_show_chi_phi_gian_tiep"/>
+    </template>
+
+    <!-- TEMPLATE: RESULT CHI TIET DINH MUC -->
+
+    <template id="dinhmuc.detail_dinhmuc" name="DinhmucOnline TEMPLATE: KET QUA CHI TIET DINH MUC">
+
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'tra_dm'"/>
+            <t t-set="title" t-value="'Chi tiết định mức '+work_out.dinhmuc_norm_id.norm_code +' | DINHMUCONLINE'"/>
+            <t t-set="page_title" t-value="'Tra cứu định mức xây dựng trực tuyến - '+ work_out.dinhmuc_norm_id.norm_code"/>
+            <t t-set="meta_seo" t-value="work_out.dinhmuc_norm_id.work_dict_id.word_to_findout"/>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="breadcrumb-title">Chi tiết định mức <t t-esc="work_out.dinhmuc_norm_id.norm_code"/> </h4>
+                        <h5 class = "text-muted small">Thuộc tập định mức
+                            <a t-att-href="work_out.dinhmuc_norm_id.work_dict_id.work_dict_categ_id.website_url">
+                            <t t-esc="work_out.dinhmuc_norm_id.work_dict_id.work_dict_categ_id.name"/>
+                            </a>
+                        </h5>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/"><i class="uil uil-estate"></i>Trang chủ</a></li>
+
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-9 normal-work-details">
+                    <div class="card card-default card-md mb-4">
+                        <div class="row">
+                            <div class="col-xxl-3 col-md-4">
+                                <form class="form-select-local">
+                                    <h6 class="py-10 text-muted small">Giá nhân công tính theo địa phương</h6>
+
+                                    <div t-if = "provinces" class="py-10">
+                                        <select name="select-search" id="select-search-province" class="form-control ">
+                                            <t t-foreach="provinces" t-as="province">
+                                                <option t-att-value="province.id"><t t-esc="province.name" /></option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div t-if = "current_provice" class="py-10">
+                                        <select name="select-search" id="select-zone-unit-price"
+                                                t-if="current_provice.zone_unit_price_ids"
+                                                class="form-control select-search py-10">
+                                             <t t-foreach="current_provice.zone_unit_price_ids" t-as="zone">
+                                                 <option t-att-value="zone.id"><t t-esc="zone.name" /></option>
+                                             </t>
+
+                                        </select>
+
+
+
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-squared btn-shadow-white " disabled="disabled"
+                                            id = "submit-select-local"
+                                            type="submit">
+                                        <i class="uil uil-search"></i> Tra cứu</button>
+                                </form>
+
+
+                                <div class="alert-icon-area alert alert-secondary my-10 mb-4" id="apply-to-sub-zone"
+                                    t-if="current_provice.zone_unit_price_ids" role="alert">
+
+                                    <div class="small d-none d-sm-block">
+                                        <t t-if="current_provice.zone_unit_price_ids[0].district_ids">
+                                            <p class="small">Áp dụng cho các quận huyện: <br/>
+                                                <t t-foreach="current_provice.zone_unit_price_ids[0].district_ids" t-as="district">
+                                                    <span  t-esc = "district.name"></span>&#160;
+
+
+                                                </t>
+                                            </p>
+
+                                        </t>
+                                        <t t-if="current_provice.zone_unit_price_ids[0].note">
+                                            <p class="small">
+                                                Các xã bản thuộc địa phương trên như sau:
+                                            </p>
+                                                <t t-esc="current_provice.zone_unit_price_ids[0].note"/>
+
+
+                                        </t>
+                                    </div>
+                                    <div class="small d-block d-sm-none dm-collapse">
+                                        <div class="dm-collapse-item">
+                                            <div class = "dm-collapse-item__header" style="background-color:transparent;">
+                                                <a href="#" style = "padding: 0px 0px;" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-1" aria-expanded="false">
+                                                    <i class="la la-angle-right"></i> Áp dụng cho các quận huyện:
+                                                </a>
+                                            </div>
+
+                                            <div id="collapse-body-1" class="collapse dm-collapse-item__body">
+                                                <div class="collapse-body-text">
+                                                    <t t-if="current_provice.zone_unit_price_ids[0].district_ids">
+                                                        <p class="small">
+                                                            <t t-foreach="current_provice.zone_unit_price_ids[0].district_ids" t-as="district">
+                                                                <span  t-esc = "district.name"></span>&#160;
+
+
+                                                            </t>
+                                                        </p>
+
+                                                    </t>
+                                                    <t t-if="current_provice.zone_unit_price_ids[0].note">
+                                                        <p class="small">
+                                                            Các xã bản thuộc địa phương trên như sau:
+                                                        </p>
+                                                            <t t-esc="current_provice.zone_unit_price_ids[0].note"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <!--
+                                <div class="dm-collapse">
+
+                              <div class="dm-collapse-item">
+                                 <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-1" aria-expanded="false">
+
+                                       <i class="la la-angle-right"></i>
+
+                                       <h6>This is panel header 1</h6>
+                                    </a>
+                                 </div>
+                                 <div id="collapse-body-1" class="collapse dm-collapse-item__body">
+                                    <div class="collapse-body-text">
+                                       <p>
+                                          A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a
+                                          welcome guest in many households across the world.
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+
+                                <t t-if = "zonesalarys" > .d-block .d-sm-none d-none d-sm-block
+                                    <select name="select-search" id="select-search-zonesalary" class="form-control ">
+                                        <t t-foreach="zonesalarys" t-as="zonesalary">
+                                            <option t-att-value="zonesalary.id" >
+                                                <t t-esc="zonesalary.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </t>
+                                <select name="select-search" id="select-search-zone" class="form-control">
+                                    <option value = "1">Vùng 1</option>
+                                    <option value = "2">Vùng 2</option>
+                                    <option value = "3">Vùng 3</option>
+                                    <option value = "4">Vùng 4</option>
+                                </select>
+                                -->
+                                <!--
+                                <h6 class="py-20">Mức lương tối thiểu</h6>
+                                <div id="salary-min-output" class="text-end">
+
+                                    <span><t t-esc= "'{0:,.0f}'.format(int(salary_min))"/></span>
+                                </div>
+                                -->
+                                <div class="alert-icon-area alert alert-secondary my-10 mb-4"
+                                     t-if="work_out.dinhmuc_norm_id.work_dict_id.work_dict_section_id">
+                                    <div class="alert-content">
+
+                                        <h6 class="text-muted small py-10">Thuộc chương</h6>
+                                        <t t-if="work_out.dinhmuc_norm_id.work_dict_id.work_dict_section_id">
+                                            <a class="small"
+                                               t-att-title="work_out.dinhmuc_norm_id.work_dict_id.work_dict_section_id.name"
+                                               data-bs-toggle="tooltip"
+                                               t-att-href="work_out.dinhmuc_norm_id.work_dict_id.work_dict_section_id.website_url">
+                                                <t t-esc="work_out.dinhmuc_norm_id.work_dict_id.work_dict_section_id.name"/>
+                                            </a>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="card banner-feature d-none d-sm-block">
+                                    <div class="card-body" style="padding: 30px 15px 30px 20px;">
+                                        <h6 class="banner-feature__heading small">STEELONLINE - BÁO GIÁ THÉP XÂY DỰNG ONLINE</h6>
+                                        <a href="https://steelonline.vn/get-a-quote" title="Steelonline - Mang thành công đến bên bạn">
+                                            <img style="max-width:200px"  src="https://steelonline.vn/steel_online/static/img/logo/logo.png"/>
+                                        </a>
+                                        <p class="banner-feature__para color-gray" style="font-size: 12px;" >
+                                            Giá thép xây dựng cạnh tranh nhất <br/>
+                                            Báo giá chính xác nhất trong 1 phút <br/>
+                                            Quản lý trực tiếp chi phí đơn hàng
+                                        </p>
+                                       <a href="https://steelonline.vn/get-a-quote"
+                                               class="banner-feature__btn btn btn-outline-primary btn-shadow-white btn-sm px-20 radius-xs fs-14">Lấy báo giá</a>
+                                    </div>
+
+                                    <div class="card-body" style="padding: 30px 15px 30px 20px;">
+
+                                        <p class="small">
+                                            <em>
+                                                Mã hiệu định mức này đã được tra cứu <span>
+                                                    <t t-esc="'{0:,.0f}'.format(int(work_out.dinhmuc_norm_id.work_dict_id.lookup_count)+1972)"/>
+                                                </span> lần.
+                                            </em>
+                                        </p>
+                                    </div>
+                                 </div>
+
+
+
+
+
+
+                                <!--
+                                <h6 class="py-20 text-muted">Các định mức liên quan</h6>
+                                <div class="tag-box">
+                                    <span><a class="dm-tag tag-light" href="#">AA.11231</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">AA.11231</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">CA.80082</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">AA.11231</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">BA.11231</a></span>
+                                </div>
+                                <h6 class="py-20 text-muted">Các định mức mới xem</h6>
+                                <div class="tag-box">
+                                    <span><a class="dm-tag tag-light" href="#">AA.11231</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">AA.11231</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">CA.80082</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">AA.11231</a></span>
+                                    <span><a class="dm-tag tag-light" href="#">BA.11231</a></span>
+                                </div>
+
+                                <h6 class="py-20 text-muted">Nhiều người quan tâm</h6>
+                                -->
+
+                            </div>
+                            <div class="col-xxl-9 col-md-8">
+                                <div class="">
+                                    <div class="">
+                                        <article>
+                                            <div class="alert-icon-area alert alert-secondary " role="alert">
+                                                <div class="alert-content">
+                                                    <h6 class="alert-heading">Nội dung:
+                                                        <span id = "work-dict-id" t-att-data-norm-id = "work_out.dinhmuc_norm_id.work_dict_id.id">
+                                                            <t t-esc="work_out.dinhmuc_norm_id.norm_code"/>
+                                                        </span>
+                                                    </h6>
+                                                    <p class = ""><em><t t-esc="work_out.dinhmuc_norm_id.name"/></em></p>
+                                                </div>
+                                            </div>
+                                            <p class="small">Định mức hao phí cho <em><t t-esc="work_out.dinhmuc_norm_id.unit"/></em>  sản phẩm</p>
+
+                                            <div class="" id="table-norm-work-detail">
+                                                <t t-call ="dinhmuc.table_dinhmuc"/>
+                                            </div>
+
+                                            <t t-call="dinhmuc.detail_dinhmuc_tham_so_du_an"/>
+                                            <div class="alert-icon-area alert alert-secondary my-10 thanh-phan-cong-viec" role="alert" t-if="work_out.dinhmuc_norm_id.work_dict_id.description">
+                                                <div class="alert-content">
+                                                    <h6 class="alert-heading">Thành phần công việc</h6>
+                                                    <t t-out="work_out.dinhmuc_norm_id.work_dict_id.description"/>
+                                                </div>
+                                            </div>
+                                        </article>
+
+
+
+
+
+                                        <div class="alert-icon-area alert alert-secondary"
+                                            t-if ="work_out.dinhmuc_norm_id.work_dict_id.note" role="alert">
+                                            <div>
+                                                <h6 class="alert-heading">Ghi chú:</h6>
+                                                <t t-out="work_out.dinhmuc_norm_id.work_dict_id.note"/>
+                                            </div>
+
+                                        </div>
+
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xxl-12 col-md-12">
+                                <t t-call="dinhmuc.dm_google_ads_hori"/>
+                            </div>
+
+                        </div>
+                        <input name="csrf_token" id="csrf_token" t-att-value = "request.csrf_token()" type="hidden"/>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div t-if="recent_works">
+
+                        <h6 class="small py-10" style = "font-weight: 400; padding-left: 15px;">
+                            <span class="color-primary"> Từ khóa mới tìm kiếm: </span>
+                            <span >"<em><t t-esc="recent_search"/></em>"</span>
+                            <span>(<t t-esc="len(recent_works)"/>)</span>
+                        </h6>
+
+                        <div class="card banner-feature d-none d-sm-block" style="min-height:250px;">
+                            <div class="card-body" style="padding: 10px 5px 30px 10px; font-size: 13px; max-height:250px; overflow-y: auto;">
+
+                             <ul>
+                                 <t t-foreach="recent_works" t-as="work">
+                                 <li>
+                                     <a class="small" data-bs-toggle="tooltip"
+                                          t-att-title="work.name"
+                                          t-att-href="'/dinhmuc/%s' %work.id">
+                                        <t t-esc="work.norm_code"/>
+                                        <t t-if="len(work.name)&lt;  27">
+                                            <t t-esc="work.name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="work.name[:28] + '...'+work.name[-8:]"/>
+                                        </t>
+                                     </a>
+                                 </li>
+                                 </t>
+                             </ul>
+
+
+                         </div>
+                        </div>
+                        <div class="card banner-feature d-block d-sm-none" style="min-height:150px;">
+                            <div class="card-body" style="padding: 10px 5px 30px 5px; font-size: 13px; max-height:150px; overflow-y: auto;">
+
+                             <ul>
+                                 <t t-foreach="recent_works" t-as="work">
+                                 <li>
+                                     <a class="small" data-bs-toggle="tooltip"
+                                          t-att-title="work.name"
+                                          t-att-href="'/dinhmuc/%s' %work.id">
+                                        <t t-esc="work.norm_code"/>
+                                        <t t-if="len(work.name)&lt;  30">
+                                            <t t-esc="work.name"/>
+                                        </t>
+                                        <t t-else="">
+                                            <t t-esc="work.name[:31] + '...'+work.name[-8:]"/>
+                                        </t>
+                                     </a>
+                                 </li>
+                                 </t>
+                             </ul>
+
+
+                         </div>
+                        </div>
+
+
+                    </div>
+
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+
+                    <!--
+                    <div class="card card-default card-md mb-4">
+                        <div class="card-header py-20">
+                            <h6>Quảng cáo</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex">
+                                <p>Nội dung quảng cáo ở đây</p>
+
+                            </div>
+                        </div>
+                     </div>
+                     -->
+                </div>
+
+
+
+            </div>
+
+
+        </t>
+
+
+    </template>
+
+</odoo>

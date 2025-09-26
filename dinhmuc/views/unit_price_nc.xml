@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="dinhmuc_unit_price_nc_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.unit.price.nc.tree.view</field>
+        <field name="model">dinhmuc.unit.price.labor</field>
+        <field name="arch" type="xml">
+            <tree string="ĐƠN GIÁ NHÂN CÔNG THEO ĐỊA PHƯƠNG">
+
+                <field name="code_dp"/>
+                <field name="labor_group"/>
+                <field name="year_apply"/>
+                <field name="zone"/>
+                <field name="area"/>
+                <field name="unit_price"/>
+                <field name="date_announce"/>
+                <field name="has_import"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="dinhmuc_unit_price_nc_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.unit_price.form.view</field>
+        <field name="model">dinhmuc.unit.price.labor</field>
+        <field name="arch" type="xml">
+            <form class="dinh_muc-online-view-form">
+
+                <header>
+                    <button name="create_price_list_for_this_labor" string="Action 1" type="object" class="btn-primary"/>
+                </header>
+
+                <sheet>
+                    <h1>ĐƠN GIÁ NHÂN CÔNG THEO ĐỊA PHƯƠNG</h1>
+                    <h2><field name="labor_group"/></h2>
+                    <group>
+                        <group>
+                            <field name="code_dp"/>
+                            <field name="year_apply"/>
+                            <field name="zone"/>
+                            <field name="labor_group_2"/>
+                            <field name="has_import"/>
+
+                        </group>
+                        <group>
+                            <field name="area"/>
+                            <field name="unit_price"/>
+                            <field name="date_announce"/>
+                            <field name="announce_number"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dinhmuc_unit_price_nc_action" model="ir.actions.act_window">
+        <field name="name">ĐƠN GIÁ NHÂN CÔNG THEO ĐỊA PHƯƠNG</field>
+        <field name="res_model">dinhmuc.unit.price.labor</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_unit_price_nc_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_unit_price_nc_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_unit_price_nc_menu_01"
+              name="ĐƠN GIÁ NHÂN CÔNG THEO ĐỊA PHƯƠNG"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="90"
+              action="dinhmuc_unit_price_nc_action"/>
+
+
+
+</odoo>

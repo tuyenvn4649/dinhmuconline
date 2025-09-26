@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="dinhmuc_zonesalary_min_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.zonesalary.min.tree.view</field>
+        <field name="model">dinhmuc.zonesalary_min</field>
+        <field name="arch" type="xml">
+            <tree string="MỨC LƯƠNG TỐI THIỂU VÙNG">
+                <field name="name"/>
+                <field name="year"/>
+                <field name="thoi_diem_ap_dung"/>
+                <field name="zone1_value"/>
+                <field name="zone2_value"/>
+                <field name="zone3_value"/>
+                <field name="zone4_value"/>
+                <field name="co_so_phap_ly"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_zonesalary_min_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.zonesalary.min.form.view</field>
+        <field name="model">dinhmuc.zonesalary_min</field>
+        <field name="arch" type="xml">
+            <form string="MỨC LƯƠNG TỐI THIỂU VÙNG">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="year"/>
+                        <field name="thoi_diem_ap_dung"/>
+                        <field name="zone1_value"/>
+                        <field name="zone2_value"/>
+                        <field name="zone3_value"/>
+                        <field name="zone4_value"/>
+                        <field name="co_so_phap_ly"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="dinhmuc_zonesalary_min_action" model="ir.actions.act_window">
+        <field name="name">MỨC LƯƠNG TỐI THIỂU VÙNG</field>
+        <field name="res_model">dinhmuc.zonesalary_min</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_zonesalary_min_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_zonesalary_min_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_zonesalary_min_menu_01"
+              name="Mức lương tối thiểu vùng"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="60"
+              action="dinhmuc_zonesalary_min_action"/>
+
+
+</odoo>

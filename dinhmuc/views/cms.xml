@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dinhmuc_cms_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.cms.tree.view</field>
+        <field name="model">dinhmuc.cms</field>
+        <field name="arch" type="xml">
+            <tree string="Danh mục CMS">
+                <field name="name"/>
+                <field name="subtitle"/>
+                <field name="type"/>
+                <field name="province_id"/>
+                <field name="publish"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_cms_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.cms.form.view</field>
+        <field name="model">dinhmuc.cms</field>
+        <field name="arch" type="xml">
+            <form string="CMS" class="dinh_muc-online-view-form">
+                <sheet>
+                    <group>
+                        <group>
+
+                            <field name="name"/>
+                            <field name="subtitle"/>
+                            <field name="type"/>
+                            <field name="province_id"/>
+                            <field name="announce_number"/>
+                            <field name="date_announce"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="website_url"/>
+                            <field name="publish"/>
+                        </group>
+                    </group>
+                    <label for = "attachment_file" string = "Tài liệu đính kèm"/>
+                    <field name="attachment_file"/>
+
+                    <label for = "content" string = "Nội dung"/>
+
+                    <field name="content" widget = "html"/>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dinhmuc_cms_action" model="ir.actions.act_window">
+        <field name="name">CMS</field>
+        <field name="res_model">dinhmuc.cms</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_cms_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_cms_form_view')}),
+            ]"/>
+    </record>
+    <menuitem id="dinhmuconline_cms_menu_01"
+              name="CMS"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="93"
+              action="dinhmuc_cms_action"/>
+
+    <!--
+
+    -->
+
+</odoo>

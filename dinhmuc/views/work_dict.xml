@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dinhmuc_work_dict_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.dict.tree.view</field>
+        <field name="model">dinhmuc.work.dict</field>
+        <field name="arch" type="xml">
+            <tree string="TỪ ĐIỂN CÔNG VIỆC">
+                <field name="name"/>
+                <field name="norm_code"/>
+                <field name="unit"/>
+
+                <field name="word_to_findout"/>
+                <field name="work_dict_categ_name"/>
+                <field name="description"/>
+                <field name="lookup_count"/>
+                <field name="note" />
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_work_dict_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.dict.form.view</field>
+        <field name="model">dinhmuc.work.dict</field>
+        <field name="arch" type="xml">
+            <form string="Từ điển Công việc" class="dinh_muc-online-view-form">
+                <header>
+                    <button name="get_work_dict_categ_id_4_all" string="Ghép mã tập định mức" type="object" class="btn-primary"/>
+                    <button name="add_word_to_findout" string="Thêm từ khóa tìm kiếm (BTCT)" type="object" class="btn-primary"/>
+                    <button name="hieu_chinh_note_and" string="Hiệu chỉnh Note" type="object" />
+                    <!--
+                    <button name="reset_name_2" string="Lấy 2 ký tự liên quan đến chương" type="object" />
+
+                    <button name="xoa_dm_1776" string="Xóa TDCV 1777" type="object" class="btn-primary"/>
+                    -->
+                    <button name="remove_wrong_material" string="Xóa link với VL 2x1,5" type="object" />
+
+                </header>
+                <sheet>
+                    <h1>TỪ ĐIỂN CÔNG VIỆC</h1>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="norm_code"/>
+                            <field name="related_norm_work"/>
+                            <field name="lookup_count"/>
+                        </group>
+                        <group>
+                            <field name="unit"/>
+                            <field name="work_dict_categ_name"/>
+                            <field name="work_dict_categ_id"/>
+                            <field name="chuong" string = "Chương (char)"/>
+                            <field name="work_dict_section_id" string = "Chương (id)"/>
+
+                        </group>
+                    </group>
+                    <label for="word_to_findout" string = 'Từ khóa tìm kiếm'/>
+                    <field name="word_to_findout"/>
+                    <label for="description" string = 'Mô tả công việc'/>
+                    <field name="description" widget ='html' options="{'codeview': true}"/>
+                    <label for="note" string = 'Ghi chú'/>
+                    <field name="note" widget ='html' options="{'codeview': true}"/>
+                    <!--
+                    <label for="work_dict_related" string = 'Công việc liên quan'/>
+                    <field name="work_dict_related" widget ='many2many_tags'/>
+                    -->
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dinhmuc_work_dict_search_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.dict.search</field>
+        <field name="model">dinhmuc.work.dict</field>
+
+        <field name="arch" type="xml">
+            <search string="Norm work">
+                <field name="name"/>
+                <field name="norm_code"/>
+
+            </search>
+        </field>
+    </record>
+
+    <record id="dinhmuc_work_dict_action" model="ir.actions.act_window">
+        <field name="name">TỪ ĐIỂN CÔNG VIỆC</field>
+        <field name="res_model">dinhmuc.work.dict</field>
+        <field name="search_view_id" ref="dinhmuc_work_dict_search_view"/>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_work_dict_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_work_dict_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_work_dict_menu_01"
+              name="Từ điển công việc"
+              parent = "dinhmuc.dinhmuconline_dictionary"
+              sequence="20"
+              action="dinhmuc_work_dict_action"/>
+
+
+    <!--DANH MỤC CÁC TẬP ĐỊNH MỨC -->
+    <record id="dinhmuc_work_dict_categ_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.dict.categ.tree.view</field>
+        <field name="model">dinhmuc.work.dict.categ</field>
+        <field name="arch" type="xml">
+            <tree string="DANH MỤC ĐỊNH MỨC">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="tt_banhanh"/>
+                <field name="year_apply"/>
+                <field name="show_on_search"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_work_dict_categ_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.dict.categ.form.view</field>
+        <field name="model">dinhmuc.work.dict.categ</field>
+        <field name="arch" type="xml">
+            <form string="DANH MỤC ĐỊNH MỨC" class="dinh_muc-online-view-form">
+                <header>
+                    <button name="ghep_dinh_muc" string="Ghép mã định mức" type="object" class="btn-primary"/>
+
+                    <!--
+                    <button name="fix_dm12_sc" string="Fix Dm12 SC" type="object" class="btn-primary"/>
+                    -->
+                </header>
+                <sheet>
+                    <h1>TẬP ĐỊNH MỨC</h1>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="website_url"/>
+                        </group>
+                        <group>
+                            <field name="tt_banhanh"/>
+                            <field name="year_apply"/>
+                            <field name="show_on_search"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Danh sách các chương" name="chuong_ids">
+                            <field name="chuong_ids" widget="one2many_list">
+                                <tree string="Danh mục chương">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="name_2"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Mô tả" name="description">
+                            <field name="description" widget="html" options="{'codeview': true}"/>
+                        </page>
+                        <page string="SEO" name="website-seo">
+                            <group>
+                                <field name="website_meta_title"/>
+                                <field name="website_meta_description"/>
+                                <field name="website_meta_keywords"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dinhmuc_work_dict_categ_action" model="ir.actions.act_window">
+        <field name="name">DANH MỤC ĐỊNH MỨC</field>
+        <field name="res_model">dinhmuc.work.dict.categ</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_work_dict_categ_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_work_dict_categ_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_work_dict_categ_menu_01"
+              name="Danh mục định mức"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="20"
+              action="dinhmuc_work_dict_categ_action"/>
+
+
+    <record id="dinhmuc_work_section_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.section.tree.view</field>
+        <field name="model">dinhmuc.work.section</field>
+        <field name="arch" type="xml">
+            <tree string="DANH MỤC CHƯƠNG">
+                <field name="name"/>
+                <field name="work_category"/>
+            </tree>
+        </field>
+    </record>
+    <record id="dinhmuc_work_section_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.work.section.form.view</field>
+        <field name="model">dinhmuc.work.section</field>
+        <field name="arch" type="xml">
+            <form string="DANH MỤC CHƯƠNG" class="dinh_muc-online-view-form">
+                <header>
+                    <button name="add_section_id" string="Ghép Chương ID với công việc" type="object" />
+                    <button name="add_get_total_works" string="Tính tổng số công việc" type="object" />
+                </header>
+                <sheet>
+
+                    <h1>CHƯƠNG ĐỊNH MỨC</h1>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="name_2"/>
+                            <field name="work_category"/>
+                            <field name="website_url"/>
+                            <field name="total_works"/>
+
+                        </group>
+                    </group>
+                    <label string = "Mô tả" for = "description"/>
+                    <field name="description" widget="html" options="{'codeview': true}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="dinhmuc_work_section_action" model="ir.actions.act_window">
+        <field name="name">DANH MỤC CHƯƠNG ĐỊNH MỨC</field>
+        <field name="res_model">dinhmuc.work.section</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_work_section_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_work_section_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_work_section_menu_01"
+              name="Danh mục chương định mức"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="22"
+              action="dinhmuc_work_section_action"/>
+
+
+</odoo>

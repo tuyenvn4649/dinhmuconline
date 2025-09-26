@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="dinhmuc_province_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.province.tree.view</field>
+        <field name="model">dinhmuc.province</field>
+        <field name="arch" type="xml">
+            <tree string="TÌNH THÀNH PHỐ">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="code"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_province_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.province.form.view</field>
+        <field name="model">dinhmuc.province</field>
+        <field name="arch" type="xml">
+            <form string="TÌNH THÀNH PHỐ">
+                <sheet>
+                    <group>
+                        <field name="id"/>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="website_url"/>
+                    </group>
+                    <label for="zone_unit_price_ids" string ="Các khu vực có đơn giá khác nhau"/>
+                    <field name="zone_unit_price_ids" widget="one2many">
+                        <tree>
+                            <field name="name"/>
+                            <field name="province_id" invisible = "1"/>
+                            <field name="tech_zone"/>
+                            <field name="district_ids" widget="many2many_tags" />
+                        </tree>
+                        <form>
+                            <group>
+                                <field name="name"/>
+                                <field name="tech_zone"/>
+                                <field name="province_id" invisible = "1"/>
+                                <field name="district_ids" widget="many2many_tags" />
+                                <field name="note" widget="html"/>
+                            </group>
+                        </form>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="dinhmuc_province_action" model="ir.actions.act_window">
+        <field name="name">TÌNH THÀNH PHỐ</field>
+        <field name="res_model">dinhmuc.province</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_province_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_province_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_province_menu_01"
+              name="Địa phương"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="10"
+              action="dinhmuc_province_action"/>
+
+
+
+    <record id="dinhmuc_district_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.district.tree.view</field>
+        <field name="model">dinhmuc.district</field>
+        <field name="arch" type="xml">
+            <tree string="Quận huyện">
+
+                <field name="name"/>
+                <field name="province_code"/>
+                <field name="province_id"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_district_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.district.form.view</field>
+        <field name="model">dinhmuc.district</field>
+        <field name="arch" type="xml">
+            <form string="Quận huyện">
+                <!--
+                <header>
+                    <button name="calc_province_all"
+                            string="Build "
+
+                            type="object" class="btn-primary"/>
+                </header>
+                -->
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="province_code"/>
+                        <field name="province_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dinhmuc_district_action" model="ir.actions.act_window">
+        <field name="name">QUẬN HUYỆN</field>
+        <field name="res_model">dinhmuc.district</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_district_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_district_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_district_menu_01"
+              name="Quận huyện"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="12"
+              action="dinhmuc_district_action"/>
+
+</odoo>

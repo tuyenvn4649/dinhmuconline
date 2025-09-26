@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="dinhmuc_criteria_classification_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.criteria.classification.tree.view</field>
+        <field name="model">dinhmuc.criteria.classification</field>
+        <field name="arch" type="xml">
+            <tree string="ĐƠN GIÁ NHÂN CÔNG THEO ĐỊA PHƯƠNG">
+
+                <field name="name"/>
+                <field name="target"/>
+                <field name="value"/>
+                <field name="project_volume"/>
+                <field name="project_type"/>
+
+
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_criteria_classification_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.criteria.classification.form.view</field>
+        <field name="model">dinhmuc.criteria.classification</field>
+        <field name="arch" type="xml">
+            <form class="dinh_muc-online-view-form">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="target"/>
+                            <field name="project_volume"/>
+                            <field name="project_type"/>
+                            <field name="value"/>
+
+                        </group>
+
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="dinhmuc_criteria_classification_action" model="ir.actions.act_window">
+        <field name="name">CÁC HỆ SỐ</field>
+        <field name="res_model">dinhmuc.criteria.classification</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_criteria_classification_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_criteria_classification_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_criteria_classification_menu_01"
+              name="CÁC HỆ SỐ"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="92"
+              action="dinhmuc_criteria_classification_action"/>
+
+
+</odoo>

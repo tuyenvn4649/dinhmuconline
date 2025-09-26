@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dinhmuc.home_page" name="DinhmucOnline PAGE: HOMEPAGE">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'home'"/>
+            <t t-set="title" t-value="'Trang chủ - Dinhmuconline'"/>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Định mức online</h4>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item active" aria-current="page">Trang chủ</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card card-default card-md mb-4">
+                        <div class="card-header py-20">
+                            <h1>Chúng tôi giúp bạn được những gì?</h1>
+                        </div>
+                        <div class="card-body">
+
+                            <p><strong>Chào mừng các bạn tới trang thông tin tra cứu định mức xây lắp trực tuyến</strong></p>
+                            <p>Phiên bản thứ ba đã được ra mắt với giao diện hoàn toàn mới</p>
+
+                            <p>Cảm ơn các bạn đã ủng hộ!!!</p>
+                            <p>Bản nâng cấp phiên bản thứ 3. của chúng tôi đã được phát hành và chính thức thay thế phiên bản 2.0 kể từ ngày <strong>1/2/2025</strong>.<br/>
+                                Chúng sẽ bổ sung TÍNH DỰ TOÁN trong thời gian sắp tới</p>
+
+                            <p>
+                                Mọi ý kiến đóng góp xin bạn vui lòng liên hệ dinhmuconline@gmail.com.hoặc fanpage của trang:<a href="https://www.facebook.com/dinhmuconline">https://www.facebook.com/dinhmuconline</a> <br/>
+                                Chúng tôi luôn luôn trân trọng các ý kiến đóng góp của các bạn.<br/>
+                                Bạn lưu ý rằng hiện tại mọi tính năng của dinhmuconline.com điều là <strong>MIỄN PHÍ</strong>.</p>
+
+                            <p>Với ý tưởng sử dụng dữ liệu tập trung, không cài đặt phần mềm, tạo sự tiện dụng tối đa cho người dùng,<br/>
+                            chúng tôi đã xây dựng trang thông tin <strong>tra cứu định mức xây lắp trực tuyến</strong><br/>
+                            để phục vụ cho tất cả những ai có nhu cầu tính toán chi phí xây lắp từ chuyên nghiệp đến không chuyên nghiệp.</p>
+                            <p><strong>Dịch vụ của chúng tôi bao gồm:</strong></p>
+                            <ul>
+                            <li>Tra cứu các loại <a title="Tra cứu định mức" href="/dinhmuc">định mức xây lắp</a> (có tính toán theo đơn giá các địa phương)</li>
+
+                            </ul>
+                            <br/>
+                            <p><strong>Cơ sở pháp lý:</strong></p>
+                            <ul>
+                                <li>Hướng dẫn chi tiết tại thông tư số 11/2021/TT-BXD ngày 31/8/2021 của Bộ Xây dựng hướng dẫn quản lý chi phí đầu tư xây dựng công trình.</li>
+                                <li>Các tập Định mức 12/2021/TT-BXD ngày 31/8/2021 do bộ Xây dựng ban hành.</li>
+                                <li>Các hướng dẫn của bộ Lao động thương binh và xã hội về bậc lương, mức lương tối thiểu…</li>
+                                <li>Thông báo đơn giá nhân công xây dựng của các địa phương</li>
+                            </ul>
+                            <p>Công ty tmistone giữ bản quyền các nội dung đăng tải trên trang thông tin này.<br/>
+                            Để thuận lợi cho việc sử dụng các dịch vụ do chúng tôi cung cấp, bạn hãy đọc kỹ <a href="/policy">chính sách</a> và <a href="/term">điều khoản</a> sử dụng dịch vụ được đăng tải trên trang này.</p>
+                        </div>
+                    </div>
+
+            `   </div>
+                <div class="col-lg-4">
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="dinhmuc.policy" name="DinhmucOnline PAGE: POLICY">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'home'"/>
+            <t t-set="title" t-value="'Chính sách bản mật - Dinhmuconline'"/>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Định mức online</h4>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/"> Trang chủ</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Chính sách bảo mật</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card card-default card-md mb-4">
+                        <div class="card-header py-20">
+                            <h1>Chính sách bảo mật</h1>
+                        </div>
+                        <div class="card-body">
+
+
+                        <div id="section_0">
+                        <p>
+                            Chính sách bảo mật thông tin được chúng tôi áp dụng cho người dùng khi ghé thăm trang web của chúng tôi như sau.
+                            Chúng tôi hiểu rằng người dùng rất quan tâm đến việc những thông tin cá nhân đã được cung cấp cho chúng tôi được bảo mật và sử dụng ra sao.
+                            Chúng tôi rất trân trọng sự quan tâm đó và cam kết rằng những thông tin này sẽ được chúng tôi nỗ lực tối đa để bảo mật.<br/>
+
+                            Chúng tôi chỉ giữ thông tin của người dùng trong thời gian luật pháp yêu cầu hoặc cho mục đích mà thông tin đó được thu thập.
+                            Người dùng có thể ghé thăm trang web mà không cần phải cung cấp bất kỳ thông tin cá nhân nào.
+                            Khi ghé thăm trang web, người dùng sẽ luôn ở trong tình trạng vô danh trừ khi bạn có tài khoản trên trang web và đăng nhập vào bằng tên và mật khẩu của mình.
+                        </p>
+                        </div>
+                        <div id="section_1">
+                            <h3>Mục đích và phạm vi thu thập thông tin</h3>
+                            <p>
+                                Việc thu thập dữ liệu chủ yếu trên <a href="/">dinhmuconline.com</a> bao gồm: email, điện thoại, tên đăng nhập, mật khẩu đăng nhập, địa chỉ khách hàng, IP (thành viên).
+                                Đây là các thông tin mà <a href="/">dinhmuconline.com</a> cần thành viên cung cấp bắt buộc khi đăng ký sử dụng dịch vụ và để <a href="/">dinhmuconline.com</a>  liên hệ xác nhận khi khách hàng đăng ký sử dụng dịch vụ trên website nhằm đảm bảo quyền lợi cho cho khách hàng.
+                                Các thành viên sẽ tự chịu trách nhiệm về bảo mật và lưu giữ mọi hoạt động sử dụng dịch vụ dưới tên đăng ký, mật khẩu và hộp thư điện tử của mình.
+                                Ngoài ra, thành viên có trách nhiệm thông báo kịp thời cho <a href="/">dinhmuconline.com</a> về những hành vi sử dụng trái phép, lạm dụng, vi phạm bảo mật, lưu giữ tên đăng ký và mật khẩu của bên thứ ba để có biện pháp giải quyết phù hợp.
+
+                            </p>
+
+                        </div>
+                        <div id="section_2">
+                            <h3>Phạm vi sử dụng thông tin</h3>
+                            <p><a href="/">dinhmuconline.com</a>  sử dụng thông tin thành viên cung cấp để:</p>
+                            <ul class="list-feat">
+                                <li> <span></span>Cung cấp các dịch vụ đến thành viên.</li>
+
+                                <li> <span></span>Ngăn ngừa các hoạt động phá hủy tài khoản người dùng của thành viên hoặc các hoạt động giả mạo thành viên.</li>
+                                <li> <span></span>Liên lạc và giải quyết với thành viên trong những trường hợp đặc biệt.</li>
+                                <li> <span></span>Không sử dụng thông tin cá nhân của thành viên ngoài mục đích xác nhận và liên hệ có liên quan đến giao dịch tại dinhmuconline.com.</li>
+                                <li> <span></span>Trong trường hợp có yêu cầu của pháp luật: <a href="/">dinhmuconline.com</a> có trách nhiệm hợp tác cung cấp thông tin cá nhân thành viên khi có yêu cầu từ cơ quan tư pháp bao gồm: Viện kiểm sát, tòa án, cơ quan công an điều tra liên quan đến hành vi vi phạm pháp luật nào đó của khách hàng. Ngoài ra, không ai có quyền xâm phạm vào thông tin cá nhân của thành viên.</li>
+                            </ul>
+                        </div>
+                        <div id="section_3">
+                            <h3>Thời gian lưu trữ thông tin</h3>
+                            <p>Dữ liệu cá nhân của Thành viên sẽ được lưu trữ cho đến khi có yêu cầu hủy bỏ hoặc tự thành viên đăng nhập và thực hiện hủy bỏ hoặc theo quy định của <a href="/">dinhmuconline.com</a> . Còn lại trong mọi trường hợp thông tin cá nhân thành viên sẽ được bảo mật trên máy chủ của dinhmuconline.com</p>
+
+                        </div>
+
+                        <div id="section_5">
+                            <h3>Phương tiện và công cụ để người dùng tiếp cận và chỉnh sửa dữ liệu cá nhân của mình.</h3>
+                            <p>Thành viên có quyền tự kiểm tra, cập nhật, điều chỉnh hoặc hủy bỏ thông tin cá nhân của mình bằng cách đăng nhập vào tài khoản và chỉnh sửa thông tin cá nhân hoặc yêu cầu dinhmuconline.com thực hiện việc này.</p>
+                            <p>Thành viên có quyền gửi khiếu nại về việc lộ thông tin cá nhân cho bên thứ 3 đến Ban quản trị của dinhmuconline.com. Khi tiếp nhận những phản hồi này, dinhmuconline.com sẽ xác nhận lại thông tin, phải có trách nhiệm trả lời lý do và hướng dẫn thành viên khôi phục và bảo mật lại thông tin.</p>
+                            <p>Email: <em><a href="mailto:support@dinhmuconline.com">support@dinhmuconline.com</a></em></p>
+
+                        </div>
+                        <div id="section_6">
+                            <h3>Cam kết bảo mật thông tin cá nhân khách hàng</h3>
+                            <ul class="list-feat">
+                                <li><span></span>Thông tin cá nhân của thành viên trên dinhmuconline.com được dinhmuconline.com cam kết bảo mật tuyệt đối theo chính sách bảo vệ thông tin cá nhân của dinhmuconline.com. Việc thu thập và sử dụng thông tin của mỗi thành viên chỉ được thực hiện khi có sự đồng ý của khách hàng đó trừ những trường hợp pháp luật có quy định khác.</li>
+                                <li><span></span>Không sử dụng, không chuyển giao, cung cấp hay tiết lộ cho bên thứ 3 nào về thông tin cá nhân của thành viên khi không có sự cho phép đồng ý từ thành viên.</li>
+                                <li><span></span>Trong trường hợp máy chủ lưu trữ thông tin bị hacker tấn công dẫn đến mất mát dữ liệu cá nhân thành viên, dinhmuconline.com sẽ có trách nhiệm thông báo vụ việc cho cơ quan chức năng điều tra xử lý kịp thời và thông báo cho thành viên được biết.</li>
+                                <li><span></span>Bảo mật tuyệt đối mọi thông tin giao dịch trực tuyến của thành viên bao gồm thông tin hóa đơn kế toán chứng từ số hóa.</li>
+                            </ul>
+                        </div>
+
+
+
+
+                        </div>
+
+                        </div>
+
+                    </div>
+                <div class="col-lg-4">
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="dinhmuc.term" name="DinhmucOnline PAGE: TERM">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'home'"/>
+            <t t-set="title" t-value="'Thỏa thuận người dùng - Dinhmuconline'"/>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Định mức online</h4>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/"> Trang chủ</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Thỏa thuận người dùng</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card card-default card-md mb-4">
+                        <div class="card-header py-20">
+                            <h1>Thỏa thuận người dùng</h1>
+                        </div>
+                        <div class="card-body">
+
+                            <div id="section_0">
+
+                                <p>
+                                    Bằng việc đăng ký sử dụng dịch vụ của dinhmuconline.com (sau đây gọi tắt là "Dịch vụ"), xem như bạn đồng ý với các điều khoản và điều kiện dưới đây (gọi tắt là ‘Điều khoản dịch vụ’). Các tính năng hoặc ứng dụng của dinhmuconline.com cũng được tính trong Điều khoản dịch vụ này. Bạn có thể xem bản Điều khoản dịch vụ mới nhất bất kỳ lúc nào tại đây. dinhmuconline.com có quyền hạn cập nhật và thay đổi Thoả thuận người dùng bằng cách cập nhật thông tin tại trang web của dinhmuconline.com. Chúng tôi đề xuất bạn nên kiểm tra và quay lại đây đọc các Điều khoản dịch vụ để biết được những cập nhật mới và có khả năng ảnh hưởng tới bạn.
+                                </p>
+                                <p>
+                                    Bạn cần đọc và đồng ý với toàn bộ Thoả thuận người dùng dưới đây trước khi sử dụng Dịch vụ của dinhmuconline.com.
+                                </p>
+
+
+                                <h3>Tài khoản người sử dụng</h3>
+                                <ul class="list-feat">
+
+                                    <li><span></span>Bạn phải đủ 18 tuổi trở lên để sử dụng dịch vụ của dinhmuconline.com.</li>
+                                    <li><span></span>Bạn phải cung cấp đầy đủ tên họ, địa chỉ hiện tại, email chính xác và những thông tin liên quan cần thiết để nhận được đầy đủ chính sách hỗ trợ người dùng của chúng tôi.</li>
+                                    <li><span></span>Bạn cần biết rằng dinhmuconline.com sẽ sử dụng email hoặc số điện thoại của bạn để làm kênh giao tiếp chính thức giữa hai bên.</li>
+                                    <li><span></span>Bạn có nghĩa vụ phải bảo mật mật khẩu của chính mình, dinhmuconline.com không cam kết chịu bất kỳ thiệt hại nào cho người dùng nếu như việc đó có nguyên nhân do bạn không bảo mật được mật khẩu của chính mình.</li>
+                                    <li><span></span>Bạn chịu toàn bộ trách nhiệm về dữ liệu, hình ảnh, báo cáo và các liên kết website (links) mà bạn đưa lên tài khoản dinhmuconline.com của bạn. Bạn không được đưa bất kỳ virus hay đoạn mã nào ảnh hưởng đến người khác.</li>
+                                    <li><span></span>Bất kỳ vi phạm nào về điều khoản sử dụng sẽ bị chấm dứt ngay, bao gồm tất cả các dịch vụ mà bạn đang sử dụng của dinhmuconline.com</li>
+
+                                </ul>
+
+                                <h3>
+                                    Kích hoạt tài khoản
+                                </h3>
+                                <ul class="list-feat">
+                                    <li><span></span>Người đăng ký sử dụng dịch vụ sẽ được xem là người sở hữu tài khoản và chịu tác động của toàn bộ điều khoản sử dụng dịch vụ.</li>
+                                    <li><span></span>Nếu người đăng ký sử dụng dịch vụ của dinhmuconline.com là nhân viên của bạn, thì nhân viên của bạn chính là người sở hữu tài khoản.</li>
+                                    <li><span></span>Người nào trực tiếp đăng ký sử dụng dịch vụ của dinhmuconline.com sẽ chịu trách nhiệm cho tài khoản đó và cũng đồng nghĩa với việc đồng ý toàn bộ điều khoản dịch vụ của dinhmuconline.com.</li>
+
+
+                                </ul>
+                                <h3>
+                                    Điều kiện chung
+                                </h3>
+                                <ul class="list-feat">
+                                    <li><span></span>Bạn cần phải đọc và đồng ý toàn bộ điều khoản dịch vụ sử dụng dưới đây trước khi trở thành người dùng của dinhmuconline.com.</li>
+                                    <li><span></span>Hỗ trợ về kỹ thuật chỉ cam kết cung cấp đầy đủ qua email.</li>
+                                    <li><span></span>Bạn không được sử dụng dịch vụ của dinhmuconline.com cho bất kỳ điều gì gây nên phạm pháp. Điều này áp dụng với luật của từng nước nơi bạn kinh doanh cũng như luật của Việt Nam.</li>
+                                    <li><span></span>Bạn không được quyền sao chép, bán hoặc sử dụng bản điều khoản này cho các mục đích cá nhân mà không có sự cho phép bằng văn bản của dinhmuconline.com.</li>
+                                    <li><span></span>Bạn cũng không được sử dụng bất kỳ công cụ marketing nào liên quan đến Search Engine hay các phương pháp mua keyword (như Google Adwords) mà trong đó có chứa hình ảnh bản quyền, logo của dinhmuconline.com.</li>
+                                    <li><span></span>Mọi câu hỏi về Điều khoản dịch vụ bạn có thể gửi về info@dinhmuconline.com</li>
+                                    <li><span></span>Bạn cần được hiểu là thông tin nội dung trên website của bạn (không bao gồm thông tin thẻ tín dụng) sẽ không được mã hóa bảo mật như thông tin thẻ tín dụng.</li>
+                                    <li><span></span>Bạn thừa nhận và đồng ý rằng bạn sẽ bị ràng buộc với bản điều khoản sử dụng này và thông tin bảo mật.</li>
+
+                                </ul>
+
+                                <h3>
+                                    Quyền lợi của dinhmuconline.com
+                                </h3>
+                                <ul class="list-feat">
+                                    <li><span></span>Chúng tôi có quyền sửa đổi hoặc chấm dứt Dịch vụ vì bất kỳ lý do nào dưới đây mà không cần thông báo trước.</li>
+                                    <li><span></span>Chúng tôi có quyền từ chối cung cấp dịch vụ cho bất kỳ cá nhân nào với bất kỳ lý do nào.</li>
+                                    <li><span></span>Chúng tôi có thể xóa nội dung hoặc bất kỳ tài khoản nào có chứa tính chất bất hợp pháp, xúc phạm, bôi nhọ, đe dọa, khiêu dâm hoặc cố tình xâm phạm sở hữu trí tuệ.</li>
+                                    <li><span></span>Xóa bất kỳ tài khoản nào cố ý xâm phạm, xúc phạm dù bằng lời nói hay chữ viết đến khách hàng của dinhmuconline.com, nhân viên của dinhmuconline.com, công ty Cổ Phần Đầu Tư Phát Triển Đông Nam Á là chủ sử hữu dinhmuconline.com.</li>
+                                    <li><span></span>dinhmuconline.com không xem trước hay duyệt bất kỳ nội dung thông tin nào trên website của người dùng, họ phải chịu trách nhiệm về nội dung của mình.</li>
+                                    <li><span></span>Chúng tôi có quyền cung cấp dịch vụ cho đối thủ của bạn hoặc không cam kết sẽ độc quyền cho bất kỳ đối tác nào cho từng phân khúc nào.</li>
+                                    <li><span></span>Trong trường hợp tranh chấp đến quyền sở hữu tài khoản, chúng tôi có toàn quyền để yêu cầu các giấy tờ dùng để chứng thực quyền sở hữu tài khoản của bạn. Tài liệu có thể bao gồm, và không giới hạn ở, những giấy tờ sao chép về giấy phép kinh doanh của bạn, thẻ chứng minh nhân dân, v.v…</li>
+                                    <li><span></span>dinhmuconline.com có quyền quyết định về quyền sở hữu hợp pháp của tài khoản và có thể chuyển quyền này đến người sở hữu hợp lệ. Nếu chúng tôi không thể xác định được quyền sở hữu chính xác, dinhmuconline.com sẽ đóng băng tài khoản này cho đến khi xác định được kết luận về tranh chấp giữa các bên.</li>
+                                </ul>
+                                <h3>
+                                    Giới hạn trách nhiệm
+                                </h3>
+                                <ul class="list-feat">
+                                    <li><span></span>Bạn phải hiểu rõ và đồng ý rằng dinhmuconline.com sẽ không chịu trách nhiệm cho bất kỳ thiệt hại nào dù là trực tiếp, gián tiếp hay ngẫu nhiên, đặc biệt các thiệt hại về lợi nhuận, uy tín, quyền sử dụng, dữ liệu hoặc các thiệt hại vô hình khác khi sử dụng dịch vụ.</li>
+                                    <li><span></span>Trong mọi trường hợp, dinhmuconline.com hoặc nhà cung cấp dịch vụ khác hợp tác với chúng tôi sẽ không phải chịu trách nhiệm về việc thiệt hại về lợi nhuận hoặc những thiệt hại khác do hậu quả phát sinh từ việc kết nối đến trang dinhmuconline.com  của chúng tôi, dịch vụ của chúng tôi hoặc thỏa thuận này. Bạn cũng hiểu rằng những cá nhân liên quan trực tiếp đến chúng tôi như Đông Nam Á, đối tác của dinhmuconline.com, nhân viên dinhmuconline.com… cũng không phải chịu trách nhiệm về các thiệt hại nào. Nếu bạn sử dụng bất kỳ dịch vụ nào của đối tác thứ ba, bạn phải chịu trách nhiệm theo những cam kết từ bên họ.</li>
+                                    <li><span></span>Dịch vụ và sản phẩm của chúng tôi là điều cơ bản nhất chúng tôi cung cấp cho bạn và không phải chịu bất kỳ điều khoản bảo hành theo luật định nào.</li>
+                                    <li><span></span>dinhmuconline.com không bảo đảm rằng Dịch vụ chúng tôi cung cấp sẽ không bị gián đoạn, không bảo mật hay không có lỗi.</li>
+                                    <li><span></span>dinhmuconline.com không bảo đảm chất lượng của bất kỳ sản phẩm, dịch vụ, thông tin hay bất kỳ sản phẩm nào bạn mua hay sở hữu thông qua dịch vụ của chúng tôi sẽ đạt được điều bạn mong đợi, nếu có bất kỳ lỗi nào phát sinh, chúng tôi sẽ khắc phục trong điều kiện cho phép.</li>
+
+                                </ul>
+                                <h3>Từ bỏ và hoàn tất bản cam kết</h3>
+                                <ul class="list-feat">
+                                    <li><span></span>Nếu dinhmuconline.com có sai sót hoặc làm không đúng bất kỳ điều khoản nào đã ghi trong bản Điều khoản sử dụng này, không có nghĩa là điều đó bị hủy bỏ.</li>
+                                    <li><span></span>Điều khoản sử dụng này được xem như là sự đồng ý toàn bộ giữa bạn và dinhmuconline.com và chi phối việc bạn sử dụng Dịch vụ của chúng tôi (không giới hạn ở bất kỳ phiên bản nào của Điều khoản dịch vụ sử dụng này).</li>
+                                    <li><span></span>Nếu ở các bản Điều khoản sử dụng trước đó có điều gì trái ngược với bản Điều khoản sử dụng này thì chúng tôi sẽ chọn điều khoản ở bản Điều khoản sử dụng mới nhất.</li>
+                                    <li><span></span>Sở hữu trí tuệ</li>
+                                    <li><span></span>Mọi nội dung, hình ảnh, các thuật toán trên website này thuộc sở hữu trí tuệ của dinhmuconline.com</li>
+                                </ul>
+                                <h3>Hủy dịch vụ</h3>
+                                <ul class="list-feat">
+                                    <li><span></span>Bạn có thể hủy tài khoản của mình bất kỳ lúc nào bằng việc email cho chúng tôi đến email info@dinhmuconline.com và sau đó chúng tôi sẽ gửi bạn các hướng dẫn chi tiết.</li>
+                                    <li><span></span>Một khi lệnh hủy được xác nhận, tất cả nội dung thông tin tài khoản của bạn sẽ bị xóa ngay lập tức.</li>
+                                </ul>
+                                <h3>Công cụ tùy chọn</h3>
+                                <ul class="list-feat">
+                                    <li><span></span>dinhmuconline.com có thể cung cấp cho bạn quyền sử dụng các công cụ của đối tác thứ ba khác mà dinhmuconline.com đã kết nối với họ.</li>
+                                    <li><span></span>Bạn phải hiểu và đồng ý rằng dinhmuconline.com cung cấp quyền sử dụng những công ty này mà không phải bảo đảm bất kỳ điều gì, hay phải đại diện cho đối tác đó. dinhmuconline.com không chịu bất kỳ trách nhiệm nào liên quan đến đối tác thứ ba.</li>
+                                    <li><span></span>Bất kỳ hành động nào của bạn đến công cụ của đối tác thứ ba sẽ do bạn chịu hoàn toàn trách nhiệm.</li>
+                                </ul>
+                            </div>
+
+
+
+
+
+                        </div>
+
+                        </div>
+
+            `       </div>
+                <div class="col-lg-4">
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="http_routing.400">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="title" t-value="'Có lỗi gì đó | '+ website.name"/>
+            <t t-set="page" t-value="'home'"/>
+            <div class="row justify-content-center" id="wrap">
+               <div class="col-12">
+                  <!-- Start: error page -->
+                  <div class="min-vh-100 content-center">
+                     <div class="error-page text-center">
+                        <div class="error-page__title">400</div>
+                        <h5 class="fw-500">Ồ! Có vẻ như có điều gì đó không phù hợp</h5>
+                         <p>Bạn hãy xem mô tả lỗi bên dưới</p>
+
+                         <t t-if="editable or debug">
+                            <t t-call="http_routing.http_error_debug"/>
+                        </t>
+                        <t t-else="">
+                            <div class="container">
+                                <t t-call="http_routing.error_message"/>
+                            </div>
+                        </t>
+                        <div class="content-center mt-30">
+                           <a href="/" class="btn btn-primary btn-default btn-squared px-30">Trở về trang chủ</a>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- End: error page -->
+               </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="http_routing.403">
+        <t t-call="tmi_mart_website.main_layout">
+            <t t-set="title" t-value="'Forbidden | '+ website.name"/>
+            <t t-set="main_class" t-value="'page-forbidden'"/>
+            <div class="row justify-content-center" id="wrap">
+               <div class="col-12">
+                  <!-- Start: error page -->
+                  <div class="min-vh-100 content-center">
+                     <div class="error-page text-center">
+                        <img src="/dinhmuc/static/src/img/404.svg" alt="404" class="svg"/>
+                        <div class="error-page__title">403</div>
+                        <h5 class="fw-500">Xin lỗi! có lẽ baạn không đủ quyền để truy cập trang này.</h5>
+                        <div class="content-center mt-30">
+                           <a href="/" class="btn btn-primary btn-default btn-squared px-30">Trở về trang chủ</a>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- End: error page -->
+               </div>
+            </div>
+        </t>
+    </template>
+    <!-- Updated -->
+    <template id="http_routing.404" name="Page Not Found">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="title" t-value="'Không tìm thấy trang yêu cầu! | '+ website.name"/>
+
+            <t t-set="page" t-value="'home'"/>
+            <div class="row justify-content-center" id="wrap">
+               <div class="col-12">
+                  <!-- Start: error page -->
+                  <div class="min-vh-100 content-center">
+                     <div class="error-page text-center">
+                        <img src="/dinhmuc/static/src/img/404.svg" alt="404" class="svg"/>
+                        <div class="error-page__title">404</div>
+                        <h5 class="fw-500">Xin lỗi! trang mà bạn đang tìm có lẽ không tồn tại.</h5>
+                        <div class="content-center mt-30">
+                           <a href="/" class="btn btn-primary btn-default btn-squared px-30">Trở về trang chủ</a>
+                        </div>
+                     </div>
+                  </div>
+                  <!-- End: error page -->
+               </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

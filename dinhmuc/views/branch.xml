@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dinhmuc_branch_tree_view" model="ir.ui.view">
+        <field name="name">dinhmuc.branch.tree.view</field>
+        <field name="model">dinhmuc.branch</field>
+        <field name="arch" type="xml">
+            <tree string="NHÃN HIỆU">
+                <field name="name"/>
+                <field name="state_id"/>
+                <field name="country_id"/>
+                <field name="url"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="dinhmuc_branch_form_view" model="ir.ui.view">
+        <field name="name">dinhmuc.branch.form.view</field>
+        <field name="model">dinhmuc.branch</field>
+        <field name="arch" type="xml">
+            <form string="NHÃN HIỆU" class="dinh_muc-online-view-form">
+                <sheet>
+                    <group>
+                        <group>
+
+                            <field name="name"/>
+                            <field name="state_id"/>
+                            <field name="country_id"/>
+                        </group>
+                        <group>
+                            <field name="url"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dinhmuc_branch_action" model="ir.actions.act_window">
+        <field name="name">NHÀ CUNG CẤP</field>
+        <field name="res_model">dinhmuc.branch</field>
+
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('dinhmuc_branch_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('dinhmuc_branch_form_view')}),
+            ]"/>
+
+    </record>
+    <menuitem id="dinhmuconline_branch_menu_01"
+              name="NHÀ CUNG CẤP"
+              parent = "dinhmuc.dinhmuconline_setting"
+              sequence="93"
+              action="dinhmuc_branch_action"/>
+
+</odoo>

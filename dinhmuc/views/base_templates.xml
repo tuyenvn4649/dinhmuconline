@@ -1,0 +1,1208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Record-->
+    <!-- TODO: need make to run with call-asset
+    <template id="dinhmuc.stylesheets" name="DinhmucOnline STYLESHEET">
+
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/bootstrap/bootstrap.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/daterangepicker.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/fontawesome.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/footable.standalone.min.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/fullcalendar@5.2.0.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/jquery-jvectormap-2.0.5.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/jquery.mCustomScrollbar.min.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/leaflet.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/line-awesome.min.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/magnific-popup.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/MarkerCluster.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/MarkerCluster.Default.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/select2.min.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/slick.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/star-rating-svg.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/trumbowyg.min.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/vendor_assets/css/wickedpicker.min.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/style.css"/>
+        <link rel="stylesheet" href="/dinhmuc/static/src/asset_fe/dinh_muc.css"/>
+
+    </template>
+
+    <template id="dinhmuc.javascript" name="DinhmucOnline JAVASCRIPT">
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery/jquery-3.5.1.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery/jquery-ui.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/bootstrap/popper.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/bootstrap/bootstrap.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/moment/moment.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/accordion.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/apexcharts.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/autoComplete.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/Chart.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/daterangepicker.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/drawer.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/dynamicBadge.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/dynamicCheckbox.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/footable.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/fullcalendar@5.2.0.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/google-chart.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery-jvectormap-2.0.5.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery-jvectormap-world-mill-en.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.countdown.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.filterizr.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.magnific-popup.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.peity.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.star-rating-svg.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/leaflet.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/leaflet.markercluster.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/loader.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/message.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/moment.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/muuri.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/notification.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/popover.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/select2.full.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/slick.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/trumbowyg.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/vendor_assets/js/wickedpicker.min.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/apexmain.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/charts.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/drag-drop.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/footable.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/full-calendar.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/googlemap-init.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/icon-loader.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/jvectormap-init.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/leaflet-init.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/main.js"></script>
+    </template>
+
+
+
+    <template id="dinhmuc.normal_tmi" name="DinhmucOnline NORMAL TMI">
+
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/normal_tmi.js"></script>
+        <script src="/dinhmuc/static/src/asset_fe/theme_assets/js/tra_dinh_muc.js"></script>
+
+    </template>
+    -->
+    <record id="dinhmuc.bootstrap" model="ir.asset">
+        <field name="name">bootstrap CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/css/bootstrap/bootstrap.css</field>
+        <field name="sequence" eval="1"/>
+    </record>
+    <record id="dinhmuc.daterangepicker_css" model="ir.asset">
+        <field name="name">daterangepicker CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/daterangepicker.css</field>
+        <field name="sequence" eval="2"/>
+    </record>
+    <record id="dinhmuc.fontawesome" model="ir.asset">
+        <field name="name">fontawesome CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/css/fontawesome.css</field>
+        <field name="sequence" eval="3"/>
+    </record>
+    <record id="dinhmuc.footable_standalone_css" model="ir.asset">
+        <field name="name">footable.standalone CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/footable.standalone.min.css</field>
+        <field name="sequence" eval="4"/>
+    </record>
+    <record id="dinhmuc.fullcalendar_css" model="ir.asset">
+        <field name="name">fullcalendar CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/fullcalendar@5.2.0.css</field>
+        <field name="sequence" eval="5"/>
+    </record>
+    <record id="dinhmuc.jquery_jvectormap_css" model="ir.asset">
+        <field name="name">jquery-jvectormap CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/jquery-jvectormap-2.0.5.css</field>
+        <field name="sequence" eval="6"/>
+    </record>
+    <record id="dinhmuc.mCustomScrollbar_css" model="ir.asset">
+        <field name="name">mCustomScrollbar CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/jquery.mCustomScrollbar.min.css</field>
+        <field name="sequence" eval="7"/>
+    </record>
+    <record id="dinhmuc.leaflet_css" model="ir.asset">
+        <field name="name">leaflet CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/leaflet.css</field>
+        <field name="sequence" eval="8"/>
+    </record>
+    <record id="dinhmuc.line_awesome" model="ir.asset">
+        <field name="name">line-awesome CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/css/line-awesome.min.css</field>
+        <field name="sequence" eval="9"/>
+    </record>
+    <record id="dinhmuc.magnific_popup_css" model="ir.asset">
+        <field name="name">magnific-popup CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/magnific-popup.css</field>
+        <field name="sequence" eval="10"/>
+    </record>
+    <record id="dinhmuc.MarkerCluster_css" model="ir.asset">
+        <field name="name">MarkerCluster CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/MarkerCluster.css</field>
+        <field name="sequence" eval="11"/>
+    </record>
+    <record id="dinhmuc.MarkerCluster_Default_css" model="ir.asset">
+        <field name="name">MarkerCluster_Default CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/MarkerCluster.Default.css</field>
+        <field name="sequence" eval="12"/>
+    </record>
+    <record id="dinhmuc.select2_css" model="ir.asset">
+        <field name="name">select2 CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/select2.min.css</field>
+        <field name="sequence" eval="13"/>
+    </record>
+    <record id="dinhmuc.slick_css" model="ir.asset">
+        <field name="name">slick CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/css/slick.css</field>
+        <field name="sequence" eval="14"/>
+    </record>
+    <record id="dinhmuc.star_rating" model="ir.asset">
+        <field name="name">star-rating CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/css/star-rating-svg.css</field>
+        <field name="sequence" eval="15"/>
+    </record>
+    <record id="dinhmuc.trumbowyg_css" model="ir.asset">
+        <field name="name">trumbowyg CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/trumbowyg.min.css</field>
+        <field name="sequence" eval="16"/>
+    </record>
+
+    <record id="dinhmuc.wickedpicker_css" model="ir.asset">
+        <field name="name">wickedpicker CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/vendor_assets/css/wickedpicker.min.css</field>
+        <field name="sequence" eval="17"/>
+    </record>
+
+    <record id="dinhmuc.style" model="ir.asset">
+        <field name="name">style CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/style.css</field>
+        <field name="sequence" eval="18"/>
+    </record>
+    <record id="dinhmuc.dinhmuc" model="ir.asset">
+        <field name="name">dinhmuc CSS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/dinh_muc.css</field>
+        <field name="sequence" eval="19"/>
+    </record>
+
+
+
+
+    <record id="dinhmuc.jquery" model="ir.asset">
+        <field name="name">jquery JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery/jquery-3.5.1.min.js</field>
+        <field name="sequence" eval="1"/>
+    </record>
+    <record id="dinhmuc.jquery_ui" model="ir.asset">
+        <field name="name">jquery-ui JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery/jquery-ui.js</field>
+        <field name="sequence" eval="2"/>
+    </record>
+    <record id="dinhmuc.popper" model="ir.asset">
+        <field name="name">popper JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/bootstrap/popper.js</field>
+        <field name="sequence" eval="3"/>
+    </record>
+    <record id="dinhmuc.bootstrapjs" model="ir.asset">
+        <field name="name">bootstrap JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/bootstrap/bootstrap.min.js</field>
+        <field name="sequence" eval="4"/>
+    </record>
+    <record id="dinhmuc.momentjs" model="ir.asset">
+        <field name="name">moment JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/moment/moment.min.js</field>
+        <field name="sequence" eval="5"/>
+    </record>
+    <record id="dinhmuc.accordionjs" model="ir.asset">
+        <field name="name">accordion JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/accordion.js</field>
+        <field name="sequence" eval="6"/>
+    </record>
+    <record id="dinhmuc.apexchartsjs" model="ir.asset">
+        <field name="name">apexcharts JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/apexcharts.min.js</field>
+        <field name="sequence" eval="7"/>
+    </record>
+    <record id="dinhmuc.autoCompletejs" model="ir.asset">
+        <field name="name">autoComplete JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/autoComplete.js</field>
+        <field name="sequence" eval="8"/>
+    </record>
+    <record id="dinhmuc.Chartjs" model="ir.asset">
+        <field name="name">Chart JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/Chart.min.js</field>
+        <field name="sequence" eval="9"/>
+    </record>
+    <record id="dinhmuc.daterangepickerjs" model="ir.asset">
+        <field name="name">daterangepicker JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/daterangepicker.js</field>
+        <field name="sequence" eval="10"/>
+    </record>
+    <record id="dinhmuc.drawerjs" model="ir.asset">
+        <field name="name">drawer JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/drawer.js</field>
+        <field name="sequence" eval="11"/>
+    </record>
+    <record id="dinhmuc.dynamicBadgejs" model="ir.asset">
+        <field name="name">dynamicBadge JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/dynamicBadge.js</field>
+        <field name="sequence" eval="12"/>
+    </record>
+    <record id="dinhmuc.dynamicCheckboxjs" model="ir.asset">
+        <field name="name">dynamicCheckbox JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/dynamicCheckbox.js</field>
+        <field name="sequence" eval="13"/>
+    </record>
+    <record id="dinhmuc.footablejs" model="ir.asset">
+        <field name="name">footable JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/footable.min.js</field>
+        <field name="sequence" eval="14"/>
+    </record>
+    <record id="dinhmuc.fullcalendarjs" model="ir.asset">
+        <field name="name">fullcalendar JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/fullcalendar@5.2.0.js</field>
+        <field name="sequence" eval="15"/>
+    </record>
+    <record id="dinhmuc.google_chartjs" model="ir.asset">
+        <field name="name">google-chart JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/google-chart.js</field>
+        <field name="sequence" eval="16"/>
+    </record>
+    <record id="dinhmuc.jquery_jvectormapjs" model="ir.asset">
+        <field name="name">jquery-jvectormap JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery-jvectormap-2.0.5.min.js</field>
+        <field name="sequence" eval="17"/>
+    </record>
+    <record id="dinhmuc.jquery_jvectormap_wjs" model="ir.asset">
+        <field name="name">jquery-jvectormap w JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery-jvectormap-world-mill-en.js</field>
+        <field name="sequence" eval="18"/>
+    </record>
+    <record id="dinhmuc.countdown_js" model="ir.asset">
+        <field name="name">countdown JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.countdown.min.js</field>
+        <field name="sequence" eval="19"/>
+    </record>
+    <record id="dinhmuc.filterizrjs" model="ir.asset">
+        <field name="name">filterizr JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.filterizr.min.js</field>
+        <field name="sequence" eval="20"/>
+    </record>
+    <record id="dinhmuc.magnificjs" model="ir.asset">
+        <field name="name">magnific JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.magnific-popup.min.js</field>
+        <field name="sequence" eval="21"/>
+    </record>
+    <record id="dinhmuc.peityjs" model="ir.asset">
+        <field name="name">peity JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.peity.min.js</field>
+        <field name="sequence" eval="22"/>
+    </record>
+    <record id="dinhmuc.ratingjs" model="ir.asset">
+        <field name="name">rating JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/jquery.star-rating-svg.min.js</field>
+        <field name="sequence" eval="23"/>
+    </record>
+    <record id="dinhmuc.leafletjs" model="ir.asset">
+        <field name="name">leaflet JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/leaflet.js</field>
+        <field name="sequence" eval="24"/>
+    </record>
+    <record id="dinhmuc.leaflet_markerclusterjs" model="ir.asset">
+        <field name="name">leaflet markercluster JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/leaflet.markercluster.js</field>
+        <field name="sequence" eval="25"/>
+    </record>
+    <record id="dinhmuc.loaderjs" model="ir.asset">
+        <field name="name">loader JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/loader.js</field>
+        <field name="sequence" eval="26"/>
+    </record>
+    <record id="dinhmuc.messagejs" model="ir.asset">
+        <field name="name">message JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/message.js</field>
+        <field name="sequence" eval="27"/>
+    </record>
+    <record id="dinhmuc.momentjs" model="ir.asset">
+        <field name="name">moment JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/moment.js</field>
+        <field name="sequence" eval="28"/>
+    </record>
+    <record id="dinhmuc.muurijs" model="ir.asset">
+        <field name="name">muuri JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/muuri.min.js</field>
+        <field name="sequence" eval="29"/>
+    </record>
+    <record id="dinhmuc.notificationjs" model="ir.asset">
+        <field name="name">notification JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/notification.js</field>
+        <field name="sequence" eval="30"/>
+    </record>
+    <record id="dinhmuc.popoverjs" model="ir.asset">
+        <field name="name">popover JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/popover.js</field>
+        <field name="sequence" eval="31"/>
+    </record>
+    <record id="dinhmuc.select2js" model="ir.asset">
+        <field name="name">select2 JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/select2.full.min.js</field>
+        <field name="sequence" eval="32"/>
+    </record>
+    <record id="dinhmucslickjs" model="ir.asset">
+        <field name="name">slick JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/slick.min.js</field>
+        <field name="sequence" eval="33"/>
+    </record>
+    <record id="dinhmuc.trumbowygjs" model="ir.asset">
+        <field name="name">trumbowyg JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/trumbowyg.min.js</field>
+        <field name="sequence" eval="34"/>
+    </record>
+    <record id="dinhmuc.wickedpickerjs" model="ir.asset">
+        <field name="name">wickedpicker JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/vendor_assets/js/wickedpicker.min.js</field>
+        <field name="sequence" eval="35"/>
+    </record>
+    <record id="dinhmuc.apexmainjs" model="ir.asset">
+        <field name="name">apexmain JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/apexmain.js</field>
+        <field name="sequence" eval="36"/>
+    </record>
+    <record id="dinhmuc.chartsjs" model="ir.asset">
+        <field name="name">charts JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/charts.js</field>
+        <field name="sequence" eval="37"/>
+    </record>
+    <record id="dinhmuc.drag_js" model="ir.asset">
+        <field name="name">drag JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/drag-drop.js</field>
+        <field name="sequence" eval="38"/>
+    </record>
+    <record id="dinhmuc.footable_js" model="ir.asset">
+        <field name="name">footable JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/footable.js</field>
+        <field name="sequence" eval="39"/>
+    </record>
+    <record id="dinhmuc.full_calendar_js" model="ir.asset">
+        <field name="name">full-calendar JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/theme_assets/js/full-calendar.js</field>
+        <field name="sequence" eval="40"/>
+    </record>
+    <record id="dinhmuc.googlemap_init_js" model="ir.asset">
+        <field name="name">googlemap-init JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/googlemap-init.js</field>
+        <field name="sequence" eval="41"/>
+    </record>
+    <record id="dinhmuc.icon_loader_js" model="ir.asset">
+        <field name="name">icon-loader JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/icon-loader.js</field>
+        <field name="sequence" eval="42"/>
+    </record>
+    <record id="dinhmuc.jvectormap_init_js" model="ir.asset">
+        <field name="name">jvectormap-init JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/jvectormap-init.js</field>
+        <field name="sequence" eval="42"/>
+    </record>
+    <record id="dinhmuc.leaflet_init_js" model="ir.asset">
+        <field name="name">leaflet-init JS</field>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/leaflet-init.js</field>
+        <field name="sequence" eval="42"/>
+    </record>
+
+    <record id="dinhmuc.main" model="ir.asset">
+        <field name="name">main JS</field>
+        <field name="sequence" eval="43"/>
+        <field name="bundle">dinhmuc.assets_frontend_01</field>
+        <field name="path">/dinhmuc/static/src/asset_fe/theme_assets/js/main.js</field>
+    </record>
+
+
+    <record id="dinhmuc.normal_tmi" model="ir.asset">
+        <field name="name">normal_tmi JS</field>
+        <field name="bundle">dinhmuc.normal_tmi_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/normal_tmi.js</field>
+        <field name="sequence" eval="44"/>
+    </record>
+
+    <record id="dinhmuc.tra_dinh_muc_1" model="ir.asset">
+        <field name="name">tra_dinh_muc JS</field>
+        <field name="bundle">dinhmuc.normal_tmi_01</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/tra_dinh_muc.js</field>
+        <field name="sequence" eval="45"/>
+    </record>
+
+
+    <record id="dinhmuc.for_cms_js" model="ir.asset">
+        <field name="name">for CMS page JS</field>
+        <field name="bundle">dinhmuc.for_cms_js</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/for_cms.js</field>
+        <field name="sequence" eval="45"/>
+    </record>
+
+    <record id="dinhmuc.scroll_to_province_js" model="ir.asset">
+        <field name="name">for Scroll to Province JS</field>
+        <field name="bundle">dinhmuc.scroll_to_province_js</field>
+        <field name="path">dinhmuc/static/src/asset_fe/theme_assets/js/scroll_to_province_js.js</field>
+        <field name="sequence" eval="45"/>
+    </record>
+
+
+    <!-- TOP MENU -->
+    <template id="favicon" name="DinhmucOnline FAVICON">
+        <link rel="apple-touch-icon" sizes="57x57" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-57x57.png"/>
+        <link rel="apple-touch-icon" sizes="60x60" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-60x60.png"/>
+        <link rel="apple-touch-icon" sizes="72x72" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-72x72.png"/>
+        <link rel="apple-touch-icon" sizes="76x76" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-76x76.png"/>
+        <link rel="apple-touch-icon" sizes="114x114" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-114x114.png"/>
+        <link rel="apple-touch-icon" sizes="120x120" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-120x120.png"/>
+        <link rel="apple-touch-icon" sizes="144x144" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-144x144.png"/>
+        <link rel="apple-touch-icon" sizes="152x152" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-152x152.png"/>
+        <link rel="apple-touch-icon" sizes="180x180" href="/dinhmuc/static/src/img/favicon.ico/apple-icon-180x180.png"/>
+        <link rel="icon" type="image/png" sizes="192x192"  href="/dinhmuc/static/src/img/favicon.ico/android-icon-192x192.png"/>
+        <link rel="icon" type="image/png" sizes="32x32" href="/dinhmuc/static/src/img/favicon.ico/favicon-32x32.png"/>
+        <link rel="icon" type="image/png" sizes="96x96" href="/dinhmuc/static/src/img/favicon.ico/favicon-96x96.png"/>
+        <link rel="icon" type="image/png" sizes="16x16" href="/dinhmuc/static/src/img/favicon.ico/favicon-16x16.png"/>
+        <link rel="manifest" href="/dinhmuc/static/src/img/favicon.ico/manifest.json"/>
+    </template>
+
+    <template id="dinhmuc.top_menu" name="DinhmucOnline TOP MENU">
+        <div class="top-menu">
+            <div class="hexadash-top-menu position-relative">
+                <ul class="d-flex align-items-center flex-wrap">
+                    <li class="has-subMenu">
+                        <a href="#" class="active">Tra cứu</a>
+                        <ul class="subMenu">
+                            <li class="active">
+                                <a href="/tra-ma-dinh-muc">Định mức</a>
+                            </li>
+                            <li class="">
+                                <a href="index.html">Công bố giá</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="">
+                        Thông tin
+                    </li>
+                    <li class="has-subMenu">
+                        <a href="#" class="">Thư viện - Tài liệu</a>
+                        <ul class="subMenu">
+                            <li class="">
+                                <a href="#">Kiến trúc</a>
+                                 <ul class="subMenu">
+                                     <li class="">
+                                        <a href="#">Công trình công cộng</a>
+                                         <ul class="subMenu">
+                                             <li class="">
+                                                <a href="#">Chợ</a>
+                                             </li>
+                                         </ul>
+                                     </li>
+                                     <li class="">
+                                        <a href="#">Biệt thự</a>
+                                     </li>
+                                     <li class="">
+                                        <a href="#">Nhà dân</a>
+                                     </li>
+                                 </ul>
+                            </li>
+                            <li class="">
+                                <a href="#">Kết cấu</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </template>
+
+    <!-- MẪU HEADER CẦN PHẢI CÓ THỂ SET OPTION CÁC CÁC THỂ HIỆN CỦA THEME-->
+    <template id="dinhmuc.header" name="DinhmucOnline HEADER">
+        <header class="header-top">
+
+            <nav class="navbar navbar-light">
+                <div class="navbar-left">
+                    <div class="logo-area">
+                        <a class="navbar-brand" href="/">
+                            <img class="dark" src="/dinhmuc/static/src/img/DMOL-icon.png" alt="Định mức Online"/>
+                            <img class="light" src="/dinhmuc/static/src/img/DMOL-icon.png" alt="Định mức Online"/>
+                        </a>
+                        <a href="#" class="sidebar-toggle">
+                            <img class="svg" src="/dinhmuc/static/src/img/align-center-alt.svg" alt="img"/>
+                        </a>
+                    </div>
+
+                    <t t-call="dinhmuc.top_menu"/>
+                </div>
+                <div class="navbar-center d-none d-sm-block">
+                    <h3><t t-esc="page_title"/></h3>
+                </div>
+                <div class="navbar-right">
+                    <!--
+                    <ul class="navbar-right__menu">
+                        <li class="nav-search">
+                            <a href="#" class="search-toggle">
+                                <i class="uil uil-search"></i>
+                                <i class="uil uil-times"></i>
+                            </a>
+                            <form action="/" class="search-form-topMenu">
+                                <span class="search-icon uil uil-search"></span>
+                                <input class="form-control me-sm-2 box-shadow-none" type="search" placeholder="Search..." aria-label="Search"/>
+                            </form>
+                        </li>
+                        <li class="nav-settings">
+                            <div class="dropdown-custom">
+                                <a href="javascript:;" class="nav-item-toggle">
+                                    <img src="/dinhmuc/static/src/img/setting.png" alt="setting"/>
+                                </a>
+                                <div class="dropdown-parent-wrapper">
+                                    <div class="dropdown-wrapper dropdown-wrapper-large">
+                                        <ul class="list-settings">
+                                            <li class="d-flex">
+                                                <div class="me-3">
+                                                    <img src="/dinhmuc/static/src/img/mail.png" alt=""/>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <h6>
+                                                        <a href="" class="stretched-link">All Features</a>
+                                                    </h6>
+                                                    <p>Introducing Increment subscriptions </p>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ul>
+                    -->
+                </div>
+            </nav>
+
+        </header>
+
+    </template>
+
+    <!-- /MẪU HEADER MUST CAN BE SET OPTION CÁC CÁC THỂ HIỆN CỦA THEME-->
+
+
+    <!-- SIDE MENU -->
+
+    <template name="DinhmucOnline SIDEBAR MENU" id="dinhmuc.sidebar_menu">
+        <div class="sidebar__menu-group">
+            <ul class="sidebar_nav">
+                <li class="has-child open">
+                    <a href="#" class="active">
+                        <span class="nav-icon uil uil-create-dashboard"></span>
+                        <span class="menu-text">Tra cứu</span>
+                        <span class="toggle-icon"></span>
+                    </a>
+                    <ul>
+                        <li class="active">
+                            <a href="/dinhmuc">Định mức</a>
+                        </li>
+                        <li class="">
+                            <a href="demo2.html">Công bố giá</a>
+                        </li>
+
+                    </ul>
+                </li>
+                <li class="has-child">
+                    <a href="#" class="">
+                        <span class="nav-icon uil uil-images"></span>
+                        <span class="menu-text">Tính dự toán</span>
+                        <span class="toggle-icon"></span>
+                    </a>
+                        <ul>
+                            <li class="">
+                                <a href="#">Dự án của bạn</a>
+                            </li>
+                            <li class="">
+                                <a href="#">Tạo mới dự án</a>
+                            </li>
+
+                        </ul>
+
+                 </li>
+                 <li class="has-child">
+                    <a href="#" class="">
+                        <span class="nav-icon uil uil-folder "></span>
+                        <span class="menu-text">Thư viện - Tài Liệu</span>
+                        <span class="toggle-icon"></span>
+                     </a>
+                        <ul>
+                            <li class="">
+                                <a href="#">Tiêu chuẩn</a>
+                            </li>
+                            <li class="">
+                                <a href="#">Bản vẽ</a>
+                            </li>
+                            <li class="">
+                                <a href="#">Tài liệu</a>
+                            </li>
+
+                        </ul>
+
+                 </li>
+            </ul>
+        </div>
+
+    </template>
+
+
+
+    <template id="dinhmuc.overlayer" name="DinhmucOnline overlayer">
+        <div id="overlayer">
+            <div class="loader-overlay">
+                <div class="dm-spin-dots spin-lg">
+                    <span class="spin-dot badge-dot dot-primary"></span>
+                    <span class="spin-dot badge-dot dot-primary"></span>
+                    <span class="spin-dot badge-dot dot-primary"></span>
+                    <span class="spin-dot badge-dot dot-primary"></span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="meta_seo" name = 'Meta SEO'>
+        <meta name="generator" content="Dinhmuconline"/>
+        <meta name="themes" content="from tmistones.com"/>
+        <meta name="keywords" content="Dinhmuconline, Định mức online, định mức xây dựng, Định mức xây dựng online, Tra cứu định mức xây dựng trực tuyến, Tra cứu định mức online, Định mức 12 BXĐ, Định mức lắp đặt, Định mức 12, Định mức Xây dựng công trình, tra cứu định mức,định mức 12, định mức bưu chính viễn thông, định mức khảo sát"/>
+        <meta name="description" content="Tra cứu định mức xây lắp trực tuyến, tra cứu định mức đơn giản nhất, định mức xây dựng, định mức 12, Định mức Xây dựng công trình, tra cứu định mức,định mức 12, định mức bưu chính viễn thông, định mức khảo sát"/>
+        <meta name="author" content="dinhmuconline.com"/>
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+        <meta name="revisit-after" content="1 days"/>
+        <meta name="rating" content="general"/>
+        <meta name="distribution" content="global"/>
+        <meta name="language" content="vi"/>
+
+        <link rel="canonical" href="dinhmuconline.com" />
+        <meta property="og:locale" content="vi_VN" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Tra cứu định mức online" />
+        <meta property="og:url" content="dinhmuconline.com" />
+        <meta property="og:site_name" content="dinhmuconline.com/dinhmuc" />
+        <meta property="article:publisher" content="https://www.facebook.com/dinhmuconline/" />
+        <meta property="article:tag" content="định mức xây dựng, tra cứu định mức,định mức 12, định mức bưu chính viễn thông, định mức khảo sát" />
+        <meta property="article:section" content="Tra cứu định mức" />
+        <meta property="og:image" content="https://www.dinhmuconline.com/dinhmuc/static/src/img/DMOL-icon.png" />
+
+        <meta name="twitter:card" content="website" />
+        <meta name="twitter:description" content="Dinhmuconline, Định mức online, Định mức xây dựng online, Tra cứu định mức xây dựng trực tuyến, Tra cứu định mức online, Định mức 12 BXĐ, Định mức lắp đặt, tra cứu định mức,định mức 12, định mức bưu chính viễn thông, định mức khảo sát" />
+        <meta name="twitter:title" content="Định mức online"/>
+        <meta name="twitter:site" content="@dinhmuconline" />
+
+        <meta name="twitter:image" content="https://www.dinhmuconline.com/dinhmuc/static/src/img/DMOL-icon.png" />
+        <meta name="twitter:creator" t-att-content="'@'+'tmistones.com'" />
+
+        <meta name="keywords" t-att-content="meta_seo or ''" />
+
+    </template>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <template id="dinhmuc.main_layout" name="DinhmucOnline MAIN LAYOUT">
+        &lt;!DOCTYPE html&gt;
+        <html t-att="html_data or {}">
+            <head>
+                <meta charset="UTF-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0,  minimum-scale=1.0"/>
+                <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+
+                <!-- Google tag (gtag.js) -->
+                <script async ="async" src="https://www.googletagmanager.com/gtag/js?id=G-7V2CXFY1LQ"></script>
+                <script>
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+
+                  gtag('config', 'G-7V2CXFY1LQ');
+                </script>
+
+                <!-- TITLE -->
+                <title t-esc="title or 'DINHMUC ONLINE'"/>
+                <!-- FAVICON -->
+                <t t-call="dinhmuc.favicon"/>
+
+                <!--
+                <link type="image/x-icon" rel="shortcut icon" t-att-href="x_icon or 'http://www.dinhmuconline.com/Ver2/favicon-16x16.png'"/>
+                -->
+
+                <t t-call="dinhmuc.meta_seo"/>
+                <!-- FONT FAMILY -->
+                <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+                <!-- STYLESHEETS
+                <t t-call="dinhmuc.stylesheets"/>
+                -->
+                <t t-call-assets="dinhmuc.assets_frontend_01" t-js="False"/>
+
+                <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css"/>
+                <t t-out="head or ''"/>
+
+
+
+            </head>
+
+            <body class="layout-light side-menu">
+                <div id="fb-root"></div>
+                <script async="async" defer="defer" crossorigin="anonymous"
+                        src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&#38;version=v21.0&#38;appId=176000109535481">
+
+                </script>
+
+
+                <div class="mobile-search">
+                    <form action="/" class="search-form">
+                        <img src="/dinhmuc/static/src/img/search.svg" alt="search" class="svg"/>
+                        <input class="form-control me-sm-2 box-shadow-none" type="search" placeholder="Search..." aria-label="Search"/>
+                    </form>
+                </div>
+                <div class="mobile-author-actions"></div>
+
+                <t t-call="dinhmuc.header"/>
+                <main class="main-content">
+                    <t t-if="page=='home'">
+                        <t t-call="dinhmuc.sidebar_home"/>
+                    </t>
+                    <t t-if="page=='tra_dm'">
+                        <t t-call="dinhmuc.sideba_tra_dm"/>
+                    </t>
+                    <t t-if="page=='thong_bao'">
+                        <t t-call="dinhmuc.sidebar_thong_bao_gia"/>
+                    </t>
+                    <t t-if="page==False">
+                        <t t-call="dinhmuc.sidebar_home"/>
+                    </t>
+
+
+                    <div class="contents"  >
+                        <div class="crm mb-25">
+                            <div class="container-fluid">
+
+                                    <t t-out="0"/>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <footer class="footer-wrapper" style = "position: fixed;">
+                        <div class="footer-wrapper__inside">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="footer-copyright">
+                                            <p><span>© 2025</span><a href="/">DinhmucOnline</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="footer-menu text-end">
+                                            <ul>
+                                                <li>
+                                                    <a href="/about-us">Về chúng tôi</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">Đội ngũ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#">Liên hệ</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/policy">Bảo mật</a>
+                                                </li>
+                                                <li>
+                                                    <a href="/term">Thỏa thuận</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    <!-- ends: .Footer Menu -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                </main>
+                <t t-call="dinhmuc.overlayer"/>
+                <t t-call-assets="dinhmuc.assets_frontend_01" t-css="False"/>
+                <t t-call-assets="dinhmuc.normal_tmi_01" t-css="False"/>
+                <t t-out="js_script or ''"/>
+
+                <!--
+                <t t-call="dinhmuc.javascript"/>
+                <t t-call="dinhmuc.normal_tmi"/>  Template này cần gọi riêng cho trang tìm định mức -->
+
+            </body>
+        </html>
+    </template>
+
+
+    <!-- PAGE: TRA CUU DINH MUC -->
+
+    <template id="dinhmuc.tra_dinh_muc" name="DinhmucOnline PAGE: TRA CUU DINH MUC">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'tra_dm'"/>
+            <div class="row">
+
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="text-capitalize breadcrumb-title">Tra cứu định mức Online</h4>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="#"><i class="uil uil-estate"></i>Tra cứu</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Định mức</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <input name="csrf_token" id="csrf_token" t-att-value = "request.csrf_token()" type="hidden"/>
+                    <div class="card card-default card-md mb-4">
+                        <div class="card-header py-20">
+                            <h6>Tìm kiếm định mức công việc</h6>
+                            <!--<h5>112 kết quả</h5>   -->
+                        </div>
+                        <div class="card-body">
+                            <div class="">
+                                <div class="form-group input-group mb-3" style="width: 100%;">
+                                    <t t-if="w_dict_categ">
+                                        <div class="dm-select ih-small ip-light search-dm">
+                                            <select name="select-search" id="select-search-in-work-dict-categ" class="form-control select-search">
+                                                <option value="0">Tìm kiếm trong tất cả</option>
+                                                <t t-foreach="w_dict_categ" t-as="categ">
+                                                    <option t-att-value="categ.id"><t t-esc="categ.name"/> </option>
+                                                </t>
+                                            </select>
+                                          </div>
+                                    </t>
+                                    <input type="text" class="form-control ih-small ip-light radius-xs b-light px-15" id="a14" placeholder="Từ khóa - cách nhau dấu |"/>
+                                </div>
+                            </div>
+                            <div  id= "normal_found_result">
+                            </div>
+
+                            <div class="alert-icon-area alert alert-secondary"
+                                 role="alert">
+                                <div class="thanh-phan-cong-viec">
+                                    <h6 class="alert-heading">Hướng dẫn:</h6>
+                                    <p class="mb-3">
+                                        Hãy gõ vào bất kỳ từ khóa hoặc mã hiệu nào liên quan tới công việc muốn tìm kiếm, chương trình sẽ thực hiện tìm kiếm ngay tức thì. Ví dụ:
+                                    </p>
+                                    <ul class="mb-3">
+                                        <li style = "margin-bottom: 0px;">"AK.12": <em>Tất cả các công việc có chứa thành phần AK.12 trong mã hiệu.</em></li>
+                                        <li style = "margin-bottom: 0px;">"cốt thép": <em>Tất cả các công việc có phần diễn giải chứa từ khóa cốt thép.</em></li>
+                                        <li style = "margin-bottom: 0px;">"ống gió | côn, cút": <em>Tất cả các công việc có chứa từ "ống gió" VÀ "côn, cút".</em></li>
+                                        <li style = "margin-bottom: 0px;">"btct | dầm": <em>Tất cả các công việc có chứa từ "dầm" VÀ "bê tông cốt thép"</em></li>
+                                        <li style = "margin-bottom: 0px;">"SC | gạch": <em>Tất cả các công việc có từ khóa "gạch" thuộc định mức 12-BXD-Định Mức 12 - Phần sửa chữa.</em></li>
+                                    </ul>
+                                    <p class="mb-3">
+                                        Các cụm từ khóa kết hợp tìm kiếm cách nhau bởi dấu sổ đứng (|)<br/>
+                                        Bấm vào dòng trong bảng kết quả để xem chi tiết định mức.<br/>
+                                    </p>
+                                    <p class="mb-3">Tra cứu mọi định mức mọi lúc, mọi nơi trên mọi thiết bị!<br/>
+                                    Nhanh, nhẹ, chính xác!</p>
+                                </div>
+                            </div>
+
+                            <div class="alert-icon-area alert alert-secondary"
+                                 role="alert">
+                                <div class="danh-muc-dinh-muc">
+                                    <h6 class="alert-heading">Các tập định mức chúng tôi đang hỗ trợ:</h6>
+                                    <ul class="mb-3 small">
+                                        <t t-foreach ="w_dict_categ" t-as="categ">
+                                            <li style = "margin-bottom: 0px;" class="dm-badge-list"><a t-att-href="'/tap-dinh-muc/'+slug(categ)"><t t-esc="categ.name"/> </a>
+
+                                                  <span class="badge badge-round badge-success badge-lg">(<t t-esc="categ.get_works_total()"/> công việc)</span>
+
+
+                                            </li>
+                                        </t>
+                                    </ul>
+
+                                </div>
+                            </div>
+                        </div>
+                     </div>
+
+
+                </div>
+                <div class="col-lg-4">
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- TEMPLATE: RENDER LỰA CHỌN ZONE THUỘC LOCATION -->
+    <template id="dinhmuc.select_zone_in_location">
+        <t t-foreach="province.zone_unit_price_ids" t-as="zone" t-if="province.zone_unit_price_ids">
+            <option t-att-value="zone.id"><t t-esc="zone.name" /></option>
+        </t>
+
+    </template>
+
+    <!-- TEMPLATE: RENDER LỰA CHỌN ZONE THUỘC LOCATION -->
+    <template id="render_subzone">
+        <div class="small d-none d-sm-block">
+            <t t-if="zone.district_ids">
+                <p class="small">Áp dụng cho các quận huyện: <br/>
+                    <t t-foreach="zone.district_ids" t-as="district">
+                        <span  t-esc = "district.name"></span>&#160;
+                    </t>
+                </p>
+
+            </t>
+            <t t-if="zone.note">
+                <p class="small">
+                    Các xã bản thuộc địa phương trên như sau:
+                </p>
+                    <t t-esc="zone.note"/>
+
+
+            </t>
+        </div>
+        <div class="small d-block d-sm-none dm-collapse">
+            <div class="dm-collapse-item">
+                <div class = "dm-collapse-item__header" style="background-color:transparent;">
+                    <a href="#" style = "padding: 0px 0px;" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-1" aria-expanded="false">
+                        <i class="la la-angle-right"></i> Áp dụng cho các quận huyện:
+                    </a>
+                </div>
+
+                <div id="collapse-body-1" class="collapse dm-collapse-item__body">
+                    <div class="collapse-body-text">
+                        <t t-if="zone.district_ids">
+                            <p class="small">
+                                <t t-foreach="zone.district_ids" t-as="district">
+                                    <span  t-esc = "district.name"></span>&#160;
+                                </t>
+                            </p>
+
+                        </t>
+                        <t t-if="zone.note">
+                            <p class="small">
+                                Các xã bản thuộc địa phương trên như sau:
+                            </p>
+                                <t t-esc="zone.note"/>
+                        </t>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+    </template>
+
+    <!-- TEMPLATE: KET QUẢ TRA CUU DINH MUC -->
+
+    <template id="dinhmuc.result_dinhmuc" name="DinhmucOnline TEMPLATE: KET QUA TRA CUU DINH MUC">
+        <div>
+            <p>
+            <em><t t-esc = "count" /> công việc</em>
+            </p>
+
+            <div class="userDatatable userDatatable--ticket--2 mt-1">
+                <div class="table-responsive">
+                    <table class="table mb-0 table--norm table-striped table-hover">
+                        <thead>
+                            <tr class="userDatatable-header">
+                                <th>
+                                <span class="userDatatable-title">STT</span>
+                                </th>
+                                <th>
+                                <span class="userDatatable-title">Mã hiệu</span>
+                                </th>
+                                <th>
+                                <span class="userDatatable-title">Công việc</span>
+                                </th>
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <t t-foreach = "works" t-as = "work">
+                            <tr>
+                                <td class="text-center small"><t t-esc="work_index+1"/></td>
+                                <td class="small">
+                                   <div class="d-flex">
+                                      <div class="userDatatable-inline-title">
+                                         <a t-att-href="'/dinhmuc/'+str(work.id)" class="text-muted">
+                                            <t t-esc="work.norm_code"/>
+                                         </a>
+                                      </div>
+                                   </div>
+                                </td>
+                                <td class="small">
+                                   <div class="d-flex">
+                                      <div class="userDatatable-inline-title">
+                                         <!--
+                                          <a t-att-href="'/dinhmuc/'+str(work.id)" class="text-muted">
+                                            <t t-esc="work.name"/>
+                                         </a>
+                                         -->
+                                        <t t-if="len(work.name)&lt;  60">
+                                            <a t-att-href="'/dinhmuc/'+str(work.id)" class="text-muted">
+                                                <t t-esc="work.name"/>
+                                            </a>
+                                        </t>
+                                        <t t-else="">
+                                            <a t-att-href="'/dinhmuc/'+str(work.id)" class="text-muted" data-bs-toggle="tooltip" t-att-title = "work.name">
+                                            <t t-esc="work.name[:59] + '...'+work.name[-20:]"/>
+                                            </a>
+                                        </t>
+
+                                      </div>
+                                   </div>
+                                </td>
+                            </tr>
+
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+        </div>
+    </template>
+
+
+    <!-- TEMPLATE: OUTPUT MUC LUONG TOI THIEU -->
+
+    <template id="dinhmuc.output_salary_min" name="DinhmucOnline TEMPLATE: OUTPUT MUC LUONG TOI THIEU">
+        <span><t t-esc= "'{0:,.0f}'.format(int(salary_min_output))"/></span>
+
+
+    </template>
+
+    <!-- GOOGLE ADS -->
+    <template id="dm_google_ads_hori" name="steelonline Google ADS - Horizon">
+        <section id="google-ads-hori" class="portfolio portfolio-two pt-20 pb-20">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 mx-auto">
+                        <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+                        <ins class="adsbygoogle"
+                             style="display:inline-block;width:970px;height:90px"
+                             data-ad-client="ca-pub-2377693206547761"
+                             data-ad-slot="6019996738"></ins>
+                        <script>
+                             (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </template>
+	<template id="dm_google_ads_hori_sub" name="steelonline Google ADS SUB - Horizon">
+		<div class="col-12 mx-auto">
+			<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+			<ins class="adsbygoogle"
+				 style="display:inline-block;width:970px;height:90px"
+				 data-ad-client="ca-pub-2377693206547761"
+				 data-ad-slot="6019996738"></ins>
+			<script>
+				 (adsbygoogle = window.adsbygoogle || []).push({});
+			</script>
+		</div>
+
+
+    </template>
+	<template id="dm_google_ads_verti" name="steelonline Google ADS - Vertical">
+
+		<div class="row" id = "google-ads-verti">
+			<div class="col-12 mx-auto">
+				<script async = "" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2377693206547761"
+					 crossorigin="anonymous"></script>
+
+				<ins class="adsbygoogle"
+					 style="display:block"
+					 data-ad-client="ca-pub-2377693206547761"
+					 data-ad-slot="8894253011"
+					 data-ad-format="auto"
+					 data-full-width-responsive="true"></ins>
+				<script>
+					 (adsbygoogle = window.adsbygoogle || []).push({});
+				</script>
+			</div>
+		</div>
+
+
+    </template>
+    <template id="ads_txt" >
+        google.com, pub-2377693206547761, DIRECT, f08c47fec0942fa0
+    </template>
+
+
+
+</odoo>

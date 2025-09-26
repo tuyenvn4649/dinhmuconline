@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="dinhmuc.cms_base_template" name="DinhmucOnline PAGE: cms base">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'tra_dm'"/>
+            <t t-set="title" t-value="cms.name+' | DINHMUCONLINE'"/>
+            <t t-set="page_title" t-value="'Thông báo giá địa phương'"/>
+            <t t-set="meta_seo" t-value="cms.name"/>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h6 class="breadcrumb-title"><span class="text-muted small" t-esc="cms.name"/></h6>
+                        <div class="breadcrumb-action justify-content-center flex-wrap">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="#"><i class="uil uil-estate"></i>Trang chủ</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">Thông báo giá địa phương</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="col-lg-9 normal-work-details">
+                    <t t-out="0"/>
+                    <t t-call="dinhmuc.dm_google_ads_hori_sub"/>
+                </div>
+                <div class="col-lg-3">
+
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="dinhmuc.cms_template_style_01" name="DinhmucOnline PAGE: cms">
+        <t t-call="dinhmuc.cms_base_template">
+            <div class="card card-default card-md mb-4">
+                <div class="row">
+                    <div class="col-xxl-3 col-md-4">
+                        <t t-if="all_cms">
+                            <div class="list-box " style ="max-height:500px; overflow-y: scroll;" id="province-list-box">
+                                <ul class="province_list" >
+                                    <t t-foreach="all_cms" t-as="all_cms_1">
+                                        <t t-if="all_cms_1.id == cms.id">
+                                            <li class="list-box__item active" id = "province-active" >
+                                                <a t-attf-href="/thong-bao-gia/{{slug(all_cms_1)}}">
+                                                    <t t-if="len(all_cms_1.name)&lt;  30">
+                                                        <t t-esc="all_cms_1.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span data-bs-toggle="tooltip" t-att-title = "all_cms_1.name">
+                                                            <t t-esc="all_cms_1.name[:18] + '...'+all_cms_1.name[-10:]"/></span>
+                                                    </t>
+                                                </a>
+                                            </li>
+                                        </t>
+                                        <t t-else="">
+                                            <li class="list-box__item">
+                                                <a t-attf-href="/thong-bao-gia/{{slug(all_cms_1)}}">
+                                                    <t t-if="len(all_cms_1.name)&lt;  30">
+                                                        <t t-esc="all_cms_1.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span data-bs-toggle="tooltip" t-att-title = "all_cms_1.name">
+                                                            <t t-esc="all_cms_1.name[:18] + '...'+all_cms_1.name[-10:]"/></span>
+                                                    </t>
+                                                </a>
+                                            </li>
+                                        </t>
+                                    </t>
+                                </ul>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="col-xxl-9 col-md-8">
+                        <h6 class="mb-4"><t t-esc="cms.name"/></h6>
+                         <div class="table-responsive mb-3">
+                            <table class="table table--default table--norm body-px-25" style = "min-width: 720px;">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-muted">Tên văn bản</td>
+                                        <td colspan="6" class="text-start"><t t-esc="cms.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-muted">Số thông báo</td>
+                                        <td class="text-start"><t t-esc="cms.announce_number"/></td>
+                                        <td class="text-muted">Ngày phát hành</td>
+                                        <td><t t-esc="cms.date_announce"/></td>
+                                        <td class="text-muted">Địa phương</td>
+                                        <td><a t-attf-href="/thong-bao/{{slug(cms.province_id)}}"><t t-esc="cms.province_id.name"/></a></td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                         </div>
+                        <t t-out="cms.content"/>
+                        <t t-if="cms.attachment_file">
+                            <iframe t-att-src="'/pdf/view?file_id='+str(cms.attachment_file.id)" style="width: 100%; height: 700px;" allowfullscreen = "allowfullscreen"></iframe>
+                            <!--
+                            <div id="pdf-viewer" style="width: 100%; height: 700px;" t-att-data-pdf-url="cms.attachment_file.local_url"></div>
+                            -->
+
+                        </t>
+                        <!--
+                        src="https://docs.google.com/gview?url=https://yourserver.com/path/to/file.pdf&embedded=true">
+                        -->
+
+                    </div>
+                </div>
+            </div>
+            <t t-set="js_script">
+                <t t-call-assets="dinhmuc.scroll_to_province_js" t-css="false"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="dinhmuc.cms_province_list_template" name="DinhmucOnline PART: Danh mục các tỉnh">
+        <t t-if="provinces">
+            <div class="list-box " style ="max-height:500px; overflow-y: scroll;">
+                <ul class="province_list" >
+                    <t t-foreach="provinces" t-as="province">
+                        <t t-if="province_index == 0">
+                            <li class="list-box__item active"><a t-attf-href="/thong-bao/{{slug(province)}}"><t t-esc="province.name"/></a></li>
+                        </t>
+                        <t t-else="">
+                            <li class="list-box__item"><a t-attf-href="/thong-bao/{{slug(province)}}"><t t-esc="province.name"/></a></li>
+                        </t>
+
+                    </t>
+                </ul>
+            </div>
+
+        </t>
+
+
+
+    </template>
+    <template id="dinhmuc.cms_thong_bao_gia_base_template" name="DinhmucOnline PAGE: thong_bao_gia_base_template">
+        <t t-call="dinhmuc.main_layout">
+            <t t-set="page" t-value="'thong_bao'"/>
+
+            <t t-set="page_title" t-value="'Công bố giá'"/>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="breadcrumb-main">
+                        <h4 class="breadcrumb-title">Công bố giá </h4>
+                    </div>
+
+                </div>
+                <div class="col-lg-9 normal-work-details">
+                    <div class="card card-default card-md mb-4">
+                        <div class="row">
+                            <t t-out="0"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                    <br/>
+                    <t t-call="dinhmuc.dm_google_ads_verti"/>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="dinhmuc.cms_list_template" name="DinhmucOnline PAGE: Danh mục thông báo giá theo tỉnh thành phố">
+        <t t-call="dinhmuc.cms_thong_bao_gia_base_template">
+            <t t-set="title" t-value="'Thông báo giá'+provinces[0].name+' | DINHMUCONLINE'"/>
+            <div class="col-xxl-2 col-md-3">
+                <t t-call="dinhmuc.cms_province_list_template"/>
+            </div>
+            <div class="col-xxl-10 col-md-9">
+                <h6 class="mb-4">Danh sách thông báo <t t-esc="provinces[0].name"/> </h6>
+                <div style ="max-height:700px; overflow-y: auto;" class="danh-sach-thong-bao">
+                    <ul>
+                        <t t-foreach="cms" t-as="cms_list">
+                            <li class=""><a t-attf-href="/thong-bao-gia/{{slug(cms_list)}}"><t t-esc="cms_list.name"/> </a>
+                                <span class="float-right">
+                                    <span style = "font-size: 12px;" t-esc="cms_list.announce_number"/> - <span style = "font-size: 12px;">Ngày </span>
+                                    <span style = "font-size: 12px;" t-esc="cms_list.date_announce"/>
+                                </span><br/>
+                                <span style = "font-size: 12px;"><em><t t-esc="cms_list.subtitle"/></em></span>
+                            </li>
+                        </t>
+                    </ul>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="dinhmuc.cms_list_as_province_template" name="DinhmucOnline PAGE: Danh mục thông báo giá theo từng tỉnh thành phố">
+        <t t-call="dinhmuc.cms_thong_bao_gia_base_template">
+            <div class="col-xxl-2 col-md-3">
+                <t t-if="provinces">
+                    <div class="list-box " style ="max-height:500px; overflow-y: scroll;" id="province-list-box">
+                        <ul class="province_list" >
+                            <t t-foreach="provinces" t-as="province_1">
+                                <t t-if="province_1.id == province.id">
+                                    <li id = "province-active" class="list-box__item active"><a t-attf-href="/thong-bao/{{slug(province_1)}}"><t t-esc="province_1.name"/></a></li>
+                                </t>
+                                <t t-else="">
+                                    <li class="list-box__item"><a t-attf-href="/thong-bao/{{slug(province_1)}}"><t t-esc="province_1.name"/></a></li>
+                                </t>
+
+                            </t>
+                        </ul>
+                    </div>
+
+                </t>
+            </div>
+            <div class="col-xxl-10 col-md-9">
+                <h6 class="mb-4">Danh sách thông báo <t t-esc="province.name"/> </h6>
+                <div class="">
+                    <t t-if="not cms">
+                        <p>Thông tin của phần này chúng tôi đang cập nhật!</p>
+                    </t>
+                    <div style ="max-height:700px; overflow-y: auto;" class="danh-sach-thong-bao">
+                        <ul>
+                            <t t-foreach="cms" t-as="cms_list">
+                                <li class=""><a t-attf-href="/thong-bao-gia/{{slug(cms_list)}}"><t t-esc="cms_list.name"/></a>
+                                    <span class="float-right">
+                                    <span style = "font-size: 12px;" t-esc="cms_list.announce_number"/> - <span style = "font-size: 12px;">Ngày </span>
+                                    <span style = "font-size: 12px;" t-esc="cms_list.date_announce"/>
+                                    </span><br/>
+                                    <span style = "font-size: 12px;"><em><t t-esc="cms_list.subtitle"/></em></span>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <t t-set="js_script">
+                <t t-call-assets="dinhmuc.scroll_to_province_js" t-css="false"/>
+            </t>
+        </t>
+
+
+
+    </template>
+
+
+
+</odoo>
